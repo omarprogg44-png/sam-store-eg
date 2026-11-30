@@ -1,0 +1,4229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>SAM | متجر الستريت وير المصري</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & BASE RESET
+           100% Standalone — Pure Inline CSS (Zero External CSS/Font CDNs)
+           ===================================================================== */
+        :root {
+            --black: #0a0a0a;
+            --pure-black: #000000;
+            --ink: #111111;
+            --zinc-900: #18181b;
+            --zinc-800: #27272a;
+            --zinc-700: #3f3f46;
+            --zinc-500: #71717a;
+            --zinc-400: #a1a1aa;
+            --zinc-300: #d4d4d8;
+            --zinc-200: #e4e4e7;
+            --surface: #f4f4f5;
+            --white: #ffffff;
+            --crimson: #dc2626;
+            --crimson-bg: #fef2f2;
+            --crimson-border: #fecaca;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --warning: #b45309;
+            --warning-bg: #fffbeb;
+            --warning-border: #fde68a;
+            --info: #2563eb;
+            --info-bg: #eff6ff;
+            --info-border: #bfdbfe;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1ebe5d;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.14);
+            --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.36);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+            --iphone-clearance: calc(190px + env(safe-area-inset-bottom, 32px));
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--white);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            text-align: start;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding-inline: 16px;
+        }
+
+        .ltr-num {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* =====================================================================
+           2. FLOATING LIVE ORDER NOTIFICATION BANNER & TOASTS
+           ===================================================================== */
+        #toast-container {
+            position: fixed;
+            top: 12px;
+            inset-inline: 12px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            width: 100%;
+            max-width: 490px;
+            background: var(--black);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-md);
+            padding: 13px 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: auto;
+            animation: slideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.toast-order {
+            background: var(--pure-black);
+            border: 2px solid var(--whatsapp);
+        }
+
+        .toast.toast-success {
+            background: var(--black);
+            border-inline-start: 4px solid var(--success);
+        }
+
+        .toast.toast-error {
+            background: #991b1b;
+            border-inline-start: 4px solid #fca5a5;
+        }
+
+        .toast-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .toast-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toast-title {
+            font-weight: 900;
+            font-size: 14px;
+            line-height: 1.3;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toast-pill {
+            font-size: 11px;
+            font-weight: 800;
+            background: var(--success);
+            color: var(--white);
+            padding: 2px 7px;
+            border-radius: var(--radius-full);
+        }
+
+        .toast-sub {
+            font-size: 12px;
+            color: var(--zinc-300);
+            margin-top: 2px;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-22px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* =====================================================================
+           3. STICKY BLACK STREETWEAR HEADER
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--black);
+            color: var(--white);
+            border-bottom: 1px solid var(--zinc-800);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+        }
+
+        .header-inner {
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 0;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .brand-logo-svg {
+            display: block;
+            height: 36px;
+            width: auto;
+        }
+
+        .brand-logo-svg.hero-size {
+            height: 68px;
+            margin: 0 auto;
+        }
+
+        .brand-logo-svg.modal-size {
+            height: 40px;
+            margin: 0 auto;
+        }
+
+        .brand-logo-svg.footer-size {
+            height: 30px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .hdr-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 12.5px;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .hdr-btn:active {
+            transform: scale(0.95);
+        }
+
+        .hdr-btn-lang {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.24);
+            min-width: 54px;
+            letter-spacing: 0.4px;
+        }
+
+        .hdr-btn-lang:hover {
+            border-color: var(--white);
+            background-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .hdr-btn-admin {
+            background-color: var(--zinc-900);
+            color: var(--white);
+            border: 1.5px solid var(--zinc-700);
+        }
+
+        .hdr-btn-admin:hover {
+            border-color: var(--white);
+            background-color: var(--zinc-800);
+        }
+
+        .hdr-btn-cart {
+            background-color: var(--white);
+            color: var(--black);
+            border: 1.5px solid var(--white);
+        }
+
+        .hdr-btn-cart:hover {
+            background-color: var(--zinc-200);
+        }
+
+        .hdr-label-mobile-hide {
+            display: none;
+        }
+
+        .badge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 900;
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .badge-unread {
+            position: absolute;
+            top: -6px;
+            inset-inline-end: -6px;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            border-radius: var(--radius-full);
+            background-color: var(--crimson);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--black);
+            animation: pulseBadge 1.6s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.13); }
+        }
+
+        /* =====================================================================
+           4. SLEEK COMPACT BLACK STREETWEAR HERO BANNER
+           ===================================================================== */
+        .hero-section {
+            background-color: var(--black);
+            color: var(--white);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+            padding: 30px 0 36px;
+            text-align: center;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            display: inline-block;
+            animation: pulseBadge 1.5s infinite;
+        }
+
+        .hero-logo-wrap {
+            margin: 0 auto 10px;
+            color: var(--white);
+        }
+
+        .hero-title {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            margin-bottom: 18px;
+            line-height: 1.35;
+        }
+
+        .hero-trust-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .trust-chip {
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--zinc-300);
+        }
+
+        /* =====================================================================
+           5. TOUCH-FRIENDLY BUTTON SYSTEM (Never fixed at bottom)
+           ===================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 14.5px;
+            text-decoration: none;
+            transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-black {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .btn-black:hover {
+            background-color: var(--zinc-800);
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .btn-white:hover {
+            background-color: var(--zinc-200);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--black);
+            border: 1.5px solid var(--zinc-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--black);
+            background-color: var(--surface);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--crimson);
+            color: var(--white);
+        }
+
+        .btn-danger-soft {
+            background-color: var(--crimson-bg);
+            color: var(--crimson);
+            border: 1px solid var(--crimson-border);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-lg {
+            min-height: 54px;
+            font-size: 16px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-sm {
+            min-height: 42px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        /* =====================================================================
+           6. 2-COLUMN EDITORIAL PRODUCT GRID (4/5 Aspect Ratio, Top Center Crop)
+           ===================================================================== */
+        .catalog-section {
+            padding: 36px 0 64px;
+            flex: 1;
+            background-color: var(--white);
+        }
+
+        .catalog-shell {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .section-head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .drop-kicker {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--surface);
+            border: 1px solid var(--zinc-200);
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+        }
+
+        .section-title {
+            font-size: 25px;
+            font-weight: 900;
+            color: var(--black);
+            line-height: 1.25;
+        }
+
+        .section-subtitle {
+            font-size: 13.5px;
+            color: var(--zinc-500);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--black);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .product-media {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background: var(--black);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.35s ease;
+        }
+
+        .product-card:hover .product-media img {
+            transform: scale(1.03);
+        }
+
+        .product-fallback-svg {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-badge-row {
+            position: absolute;
+            top: 12px;
+            inset-inline: 12px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .discount-badge {
+            background: var(--crimson);
+            color: var(--white);
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 5px 11px;
+            border-radius: var(--radius-full);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.38);
+            letter-spacing: 0.2px;
+        }
+
+        .size-top-badge {
+            background: rgba(10, 10, 10, 0.88);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 11px;
+            font-weight: 900;
+            padding: 5px 10px;
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(4px);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--black);
+            cursor: pointer;
+            line-height: 1.3;
+        }
+
+        .product-short-desc {
+            font-size: 13px;
+            color: var(--zinc-500);
+            margin-top: 6px;
+            line-height: 1.55;
+        }
+
+        .product-price-block {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .product-price-now {
+            font-size: 23px;
+            font-weight: 900;
+            color: var(--black);
+        }
+
+        .product-price-now span {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--zinc-700);
+        }
+
+        .product-price-old {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--zinc-400);
+            text-decoration: line-through;
+        }
+
+        .product-sizes-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .size-chip-dark {
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 4px 11px;
+            border-radius: var(--radius-full);
+            background: var(--black);
+            color: var(--white);
+            letter-spacing: 0.4px;
+        }
+
+        .size-only-pill {
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 4px 11px;
+            border-radius: var(--radius-full);
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            color: var(--warning);
+        }
+
+        /* =====================================================================
+           7. IPHONE SAFARI & GOOGLE SITES SAFE MODALS (82dvh + 190px+ Padding)
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(0, 0, 0, 0.82);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 12px 12px calc(80px + env(safe-area-inset-bottom, 32px));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            animation: fadeIn 0.16s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            background: var(--white);
+            color: var(--black);
+            width: 100%;
+            max-width: 540px;
+            max-height: 82vh;
+            max-height: 82dvh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            margin-top: 4px;
+        }
+
+        .modal-card-lg {
+            max-width: 680px;
+        }
+
+        .modal-card-sm {
+            max-width: 420px;
+        }
+
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--zinc-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--white);
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 1px solid var(--zinc-200);
+            font-size: 17px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .modal-body {
+            padding: 18px 18px var(--iphone-clearance);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            flex: 1;
+        }
+
+        .modal-body-compact {
+            padding: 22px 18px calc(48px + env(safe-area-inset-bottom, 24px));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            flex: 1;
+        }
+
+        .cart-summary-card {
+            background: var(--surface);
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        /* Product Detail Modal */
+        .pm-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .pm-image-wrap {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            max-height: 340px;
+            width: 100%;
+            border-radius: var(--radius-md);
+            background: var(--black);
+            border: 1px solid var(--zinc-200);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+        }
+
+        .pm-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .zoom-hint-badge {
+            position: absolute;
+            bottom: 10px;
+            inset-inline-end: 10px;
+            background: rgba(10, 10, 10, 0.84);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            pointer-events: none;
+        }
+
+        .size-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .size-pill {
+            min-width: 52px;
+            min-height: 46px;
+            padding: 0 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--zinc-300);
+            background: var(--white);
+            color: var(--black);
+            font-weight: 900;
+            font-size: 14px;
+            transition: all 0.15s ease;
+        }
+
+        .size-pill.active {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid var(--zinc-300);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--surface);
+        }
+
+        .qty-val {
+            min-width: 38px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 14.5px;
+        }
+
+        /* Cart Item Row */
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .cart-thumb {
+            width: 64px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            background: var(--black);
+            border: 1px solid var(--zinc-200);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-weight: 900;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-meta {
+            font-size: 12px;
+            color: var(--zinc-500);
+            margin: 2px 0 6px;
+        }
+
+        .cart-item-price {
+            font-weight: 900;
+            font-size: 14.5px;
+        }
+
+        /* =====================================================================
+           8. FORMS, SMART VALIDATION & PAYMENT CARDS
+           ===================================================================== */
+        .form-section-title {
+            font-size: 14.5px;
+            font-weight: 900;
+            margin: 0 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--zinc-700);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 13px;
+            border: 1.5px solid var(--zinc-300);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            color: var(--black);
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--black);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .field-invalid {
+            border-color: var(--crimson) !important;
+            background-color: var(--crimson-bg) !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+        }
+
+        .form-textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .checkout-error-banner {
+            background: var(--crimson-bg);
+            color: var(--crimson);
+            border: 1.5px solid var(--crimson-border);
+            border-radius: var(--radius-sm);
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .payment-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .payment-option {
+            position: relative;
+            display: block;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .payment-card-ui {
+            padding: 13px 14px;
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .payment-option input:checked + .payment-card-ui {
+            border-color: var(--black);
+            background: var(--surface);
+            box-shadow: inset 0 0 0 1px var(--black);
+        }
+
+        .payment-radio-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--zinc-300);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-option input:checked + .payment-card-ui .payment-radio-dot {
+            border-color: var(--black);
+        }
+
+        .payment-option input:checked + .payment-card-ui .payment-radio-dot::after {
+            content: "";
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--black);
+        }
+
+        .transfer-box {
+            background: var(--surface);
+            border: 1.5px solid var(--black);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .transfer-number-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        .transfer-num-val {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            direction: ltr;
+            color: var(--black);
+        }
+
+        .receipt-preview-box {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+        }
+
+        .receipt-preview-box img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--zinc-300);
+            flex-shrink: 0;
+        }
+
+        .summary-box {
+            background: var(--surface);
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            color: var(--zinc-700);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--black);
+            padding-top: 10px;
+            margin-top: 8px;
+            border-top: 1.5px solid var(--zinc-300);
+        }
+
+        /* =====================================================================
+           9. FULL ADMIN PANEL (4 Bilingual Tabs + Cloud Live Sync Badge)
+           ===================================================================== */
+        .admin-section {
+            padding: 20px 0 var(--iphone-clearance);
+            flex: 1;
+            background: var(--surface);
+        }
+
+        .admin-topbar {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .cloud-badge.offline {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border-color: var(--warning-border);
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            min-height: 46px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 13px;
+            background: var(--white);
+            color: var(--zinc-700);
+            border: 1.5px solid var(--zinc-200);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .tab-btn.active .badge-count {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pill {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--white);
+            border: 1px solid var(--zinc-300);
+            color: var(--zinc-700);
+            min-height: 36px;
+        }
+
+        .filter-pill.active {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--zinc-500);
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 21px;
+            font-weight: 900;
+            margin-top: 4px;
+            color: var(--black);
+        }
+
+        .order-card {
+            background: var(--white);
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .order-card.is-new {
+            border-color: var(--crimson);
+        }
+
+        .order-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+
+        .order-id-pill {
+            background: var(--black);
+            color: var(--white);
+            font-weight: 900;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+        }
+
+        .status-new { background: var(--crimson-bg); color: var(--crimson); border: 1px solid var(--crimson-border); }
+        .status-confirmed { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+        .status-shipped { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+        .status-delivered { background: var(--black); color: var(--white); }
+        .status-cancelled { background: var(--surface); color: var(--zinc-500); border: 1px solid var(--zinc-200); }
+
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .order-box {
+            background: var(--surface);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+        }
+
+        .receipt-thumb {
+            width: 100%;
+            max-width: 190px;
+            height: 116px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--zinc-300);
+            cursor: zoom-in;
+            margin-top: 8px;
+        }
+
+        .admin-products-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .admin-panel-card {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .photo-upload-dropzone {
+            border: 2px dashed var(--zinc-300);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            background: var(--surface);
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .photo-upload-dropzone:hover {
+            border-color: var(--black);
+            background: #ececef;
+        }
+
+        .admin-product-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1.5px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            background: var(--white);
+        }
+
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .shipping-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+
+        .shipping-input {
+            width: 84px;
+            min-height: 42px;
+            text-align: center;
+            font-weight: 900;
+            border: 1.5px solid var(--zinc-300);
+            border-radius: 8px;
+            padding: 4px 6px;
+            font-size: 15px;
+        }
+
+        .size-checks-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .size-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--zinc-300);
+            background: var(--white);
+            font-weight: 900;
+            font-size: 13.5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .size-check-label input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--black);
+        }
+
+        /* =====================================================================
+           10. BLACK FOOTER WITH GENEROUS IPHONE SAFARI BOTTOM SAFE CLEARANCE
+           ===================================================================== */
+        .site-footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 28px 0 var(--iphone-clearance);
+            margin-top: auto;
+            border-top: 1px solid var(--zinc-800);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--zinc-400);
+        }
+
+        .footer-link {
+            color: var(--white);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        /* =====================================================================
+           11. RESPONSIVE BREAKPOINTS
+           ===================================================================== */
+        @media (min-width: 480px) {
+            .hdr-label-mobile-hide {
+                display: inline;
+            }
+            .brand-logo-svg {
+                height: 40px;
+            }
+        }
+
+        @media (min-width: 560px) {
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 26px;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 20px 16px;
+            }
+            .hero-title { font-size: 27px; }
+            .section-title { font-size: 28px; }
+            .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .pm-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+            .pm-image-wrap { max-height: none; aspect-ratio: 4 / 5; }
+            .shipping-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-inner { flex-direction: row; text-align: start; }
+        }
+
+        @media (min-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .order-details-grid { grid-template-columns: repeat(3, 1fr); }
+            .admin-products-layout { grid-template-columns: 420px 1fr; align-items: start; }
+            .shipping-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== REUSABLE INLINE SVG SYMBOL FOR SAM LOGO ==================== -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+        <defs>
+            <symbol id="sam-logo-mark" viewBox="0 0 320 120">
+                <path d="M98 16 L114 16 L93 48 L76 48 Z" fill="currentColor"/>
+                <path d="M84 16 L101 16 L51 56 L128 45 C140 43 147 46 149 53 L143 61 C138 56 129 55 117 57 L46 69 C32 71 23 65 30 54 L76 18 Z" fill="currentColor"/>
+                <path d="M88 64 C97 63 109 66 113 75 C117 83 113 94 102 108 L86 116 L79 107 C90 95 96 86 95 78 C94 73 89 72 82 72 Z" fill="currentColor"/>
+                <path d="M98 107 L143 62 L153 68 L104 115 Z" fill="currentColor"/>
+                <path d="M150 22 L167 27 L142 83 L126 78 Z" fill="currentColor"/>
+                <path d="M158 24 L171 28 L206 83 L188 87 L154 38 Z" fill="currentColor"/>
+                <path d="M139 60 L179 58 L183 67 L135 69 Z" fill="currentColor"/>
+                <path d="M195 33 L213 30 L203 83 L188 84 Z" fill="currentColor"/>
+                <path d="M204 32 L217 31 L237 66 L224 73 Z" fill="currentColor"/>
+                <path d="M235 18 L254 23 L238 75 L222 72 Z" fill="currentColor"/>
+                <path d="M245 20 L259 25 C267 48 278 75 306 89 L300 97 C270 90 254 66 242 35 Z" fill="currentColor"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ==================== FLOATING LIVE ORDER NOTIFICATION BANNER ==================== -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== STICKY BLACK HEADER (WHITE SAM LOGO) ==================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button type="button" class="brand-btn" onclick="app.showStorefront()" aria-label="SAM Home">
+                <svg class="brand-logo-svg" aria-hidden="true"><use href="#sam-logo-mark"></use></svg>
+            </button>
+
+            <div class="header-actions">
+                <button type="button" id="lang-toggle-btn" class="hdr-btn hdr-btn-lang" onclick="app.toggleLanguage()" aria-label="Switch Language">
+                    EN
+                </button>
+
+                <button type="button" class="hdr-btn hdr-btn-admin" onclick="app.openAdminAuth()">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="hdr-label-mobile-hide" data-i18n="headerAdmin">لوحة التحكم</span>
+                    <span id="admin-new-badge" class="badge-unread hidden">0</span>
+                </button>
+
+                <button type="button" class="hdr-btn hdr-btn-cart" onclick="app.openCart()">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="hdr-label-mobile-hide" data-i18n="headerCart">السلة</span>
+                    <span id="header-cart-badge" class="badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CUSTOMER STOREFRONT VIEW ==================== -->
+    <main id="storefront-view">
+        <!-- Compact Black Streetwear Hero Banner -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-pill">
+                    <span class="live-dot"></span>
+                    <span data-i18n="heroBadge">عروض الدروب الجديد — خصومات محدودة</span>
+                </div>
+
+                <div class="hero-logo-wrap">
+                    <svg class="brand-logo-svg hero-size" aria-label="SAM"><use href="#sam-logo-mark"></use></svg>
+                </div>
+
+                <h1 class="hero-title" data-i18n="heroTitle">مجموعة SAM الجديدة — شحن لجميع محافظات مصر</h1>
+
+                <div>
+                    <a href="#catalog" class="btn btn-white" data-i18n="heroCtaShop">تسوّق الكولكشن الآن</a>
+                </div>
+
+                <div class="hero-trust-strip">
+                    <span class="trust-chip" data-i18n="trustShipping">🚚 شحن لـ 27 محافظة</span>
+                    <span class="trust-chip" data-i18n="trustCod">💵 دفع عند الاستلام</span>
+                    <span class="trust-chip" data-i18n="trustWallet">📱 كاش &amp; إنستاباي</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean 2-Column Showcase -->
+        <section id="catalog" class="catalog-section">
+            <div class="container">
+                <div class="catalog-shell">
+                    <div class="section-head">
+                        <span class="drop-kicker">SAM NEW DROP</span>
+                        <h2 class="section-title" data-i18n="catalogTitle">القطع المتاحة الآن</h2>
+                        <p class="section-subtitle" data-i18n="catalogSub">خامات شتوي تقيلة ومقاسات محدودة — اختر قطعتك واطلبها أونلاين</p>
+                    </div>
+
+                    <div id="products-grid" class="products-grid">
+                        <!-- Dynamically rendered immediately on load -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FULL 4-TAB OWNER ADMIN CONTROL PANEL ==================== -->
+    <section id="admin-view" class="admin-section hidden">
+        <div class="container">
+            <div class="admin-topbar">
+                <div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                        <h2 style="font-size:19px;font-weight:900;" data-i18n="adminTitle">لوحة تحكم SAM</h2>
+                        <span id="cloud-status-badge" class="cloud-badge offline" data-i18n="cloudOffline">🟡 جاري الاتصال بالسحابة...</span>
+                    </div>
+                    <p style="font-size:12px;color:var(--zinc-500);margin-top:3px;" data-i18n="adminSubtitle">إدارة الطلبات، المنتجات، أسعار الشحن، وإعدادات الدفع لايف</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn btn-black btn-sm" onclick="app.exportStandaloneHtml()" data-i18n="btnExportHtml">📥 تصدير نسخة احتياطية HTML</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="app.showStorefront()" data-i18n="adminBackStore">العودة للمتجر</button>
+                    <button type="button" class="btn btn-danger-soft btn-sm" onclick="app.logoutAdmin()" data-i18n="adminLogout">تسجيل خروج</button>
+                </div>
+            </div>
+
+            <!-- 4 Admin Navigation Tabs -->
+            <div class="admin-tabs">
+                <button type="button" class="tab-btn active" data-tab="orders" onclick="app.switchAdminTab('orders')">
+                    <span data-i18n="tabOrders">📦 الطلبات</span>
+                    <span id="tab-orders-count" class="badge-count">0</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="products" onclick="app.switchAdminTab('products')">
+                    <span data-i18n="tabProducts">👕 المنتجات</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="shipping" onclick="app.switchAdminTab('shipping')">
+                    <span data-i18n="tabShipping">🚚 أسعار الشحن</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="settings" onclick="app.switchAdminTab('settings')">
+                    <span data-i18n="tabSettings">⚙️ الإعدادات والدفع</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: ORDERS -->
+            <div id="admin-tab-orders">
+                <div id="admin-stats-grid" class="stats-grid"></div>
+                <div id="admin-order-filters" class="filter-pills"></div>
+                <div id="admin-orders-list"></div>
+            </div>
+
+            <!-- TAB 2: PRODUCTS -->
+            <div id="admin-tab-products" class="hidden">
+                <div class="admin-products-layout">
+                    <!-- Add / Edit Product Form -->
+                    <div class="admin-panel-card">
+                        <h3 id="product-form-heading" class="form-section-title" data-i18n="addProductTitle">إضافة منتج جديد</h3>
+                        <form id="admin-product-form" onsubmit="app.saveProductForm(event)">
+                            <input type="hidden" id="prod-edit-id" value="">
+
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label class="form-label" data-i18n="lblProductImg">صورة المنتج (رابط مباشر أو من استوديو الموبايل)</label>
+                                <label class="photo-upload-dropzone" for="prod-img-file">
+                                    <div style="font-size:22px;margin-bottom:3px;">📷</div>
+                                    <div style="font-weight:900;font-size:13px;" data-i18n="tapChooseGallery">اضغط لاختيار صورة من الموبايل (ضغط تلقائي)</div>
+                                    <input type="file" id="prod-img-file" accept="image/*" class="hidden" onchange="app.handleProductImageFile(event)">
+                                </label>
+                                <input type="text" id="prod-img-url" class="form-input ltr-num" style="margin-top:8px;min-height:42px;font-size:13.5px;" placeholder="https://i.ibb.co/..." oninput="app.handleProductUrlInput(this.value)">
+                                <div id="prod-form-preview-wrap" class="receipt-preview-box hidden">
+                                    <img id="prod-form-preview-img" src="" alt="Preview">
+                                    <div style="flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--success);" data-i18n="imgReadyPreview">✓ الصورة جاهزة</div>
+                                    <button type="button" class="btn btn-danger-soft btn-sm" style="min-height:34px;padding:4px 10px;" onclick="app.clearFormProductImage()">✕</button>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblNameAr">اسم المنتج (عربي) *</label>
+                                    <input type="text" id="prod-name-ar" class="form-input" required placeholder="مثال: كرونيك SAM">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblNameEn">Product Name (English) *</label>
+                                    <input type="text" id="prod-name-en" class="form-input" required placeholder="e.g. SAM Heavyweight Crewneck">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblDescAr">الوصف (عربي)</label>
+                                    <textarea id="prod-desc-ar" class="form-textarea" placeholder="قطن مصري تقيل 450 جرام..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblDescEn">Description (English)</label>
+                                    <textarea id="prod-desc-en" class="form-textarea" placeholder="450GSM heavyweight Egyptian cotton..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblPrice">السعر الحالي (ج.م) *</label>
+                                    <input type="number" id="prod-price" class="form-input ltr-num" min="1" required placeholder="850">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lblOldPrice">السعر قبل الخصم (اختياري)</label>
+                                    <input type="number" id="prod-old-price" class="form-input ltr-num" min="0" placeholder="1100">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label class="form-label" data-i18n="lblSizes">المقاسات المتاحة *</label>
+                                <div class="size-checks-row" id="prod-sizes-checks">
+                                    <label class="size-check-label"><input type="checkbox" value="S"> S</label>
+                                    <label class="size-check-label"><input type="checkbox" value="M"> M</label>
+                                    <label class="size-check-label"><input type="checkbox" value="L" checked> L</label>
+                                    <label class="size-check-label"><input type="checkbox" value="XL"> XL</label>
+                                    <label class="size-check-label"><input type="checkbox" value="XXL"> XXL</label>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="submit" class="btn btn-black btn-full" data-i18n="btnSaveProduct">حفظ المنتج ونشره</button>
+                                <button type="button" id="prod-cancel-edit" class="btn btn-outline btn-full hidden" onclick="app.resetProductForm()" data-i18n="btnCancelEdit">إلغاء التعديل</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Existing Products List -->
+                    <div class="admin-panel-card">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                            <h3 class="form-section-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;" data-i18n="currentProductsTitle">المنتجات المعروضة بالمتجر</h3>
+                            <button type="button" class="btn btn-black btn-sm" onclick="app.exportStandaloneHtml()" data-i18n="btnExportHtmlShort">📥 تصدير HTML</button>
+                        </div>
+                        <div id="admin-products-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SHIPPING RATES -->
+            <div id="admin-tab-shipping" class="hidden">
+                <div class="admin-panel-card">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                        <div>
+                            <h3 style="font-size:16px;font-weight:900;" data-i18n="shippingTitle">أسعار الشحن لجميع محافظات مصر (27 محافظة)</h3>
+                            <p style="font-size:12px;color:var(--zinc-500);" data-i18n="shippingSub">عدّل تكلفة الشحن بالجنيه المصري ثم اضغط حفظ لتحديثها عند كل الزباين</p>
+                        </div>
+                        <button type="button" class="btn btn-black btn-sm" onclick="app.saveShippingRates()" data-i18n="btnSaveShipping">حفظ أسعار الشحن</button>
+                    </div>
+                    <div id="admin-shipping-grid" class="shipping-grid"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SETTINGS -->
+            <div id="admin-tab-settings" class="hidden">
+                <div class="admin-panel-card" style="max-width:620px;">
+                    <h3 class="form-section-title" data-i18n="settingsTitle">إعدادات الدفع والتواصل والأمان</h3>
+                    <form id="admin-settings-form" onsubmit="app.saveSettingsForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="lblVodafone">رقم فودافون كاش (Vodafone Cash)</label>
+                                <input type="text" id="set-vodafone" class="form-input ltr-num" required placeholder="01284095805">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="lblInstapay">رقم / عنوان إنستاباي (InstaPay)</label>
+                                <input type="text" id="set-instapay" class="form-input ltr-num" required placeholder="01274190086">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="lblWhatsapp">رقم واتساب المتجر (WhatsApp)</label>
+                                <input type="text" id="set-whatsapp" class="form-input ltr-num" required placeholder="01284095805">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="lblAdminPin">تغيير الرقم السري للإدارة (اختياري)</label>
+                                <input type="password" inputmode="numeric" id="set-pin" class="form-input ltr-num" minlength="4" maxlength="12" autocomplete="new-password" placeholder="أدخل رقماً سرياً جديداً">
+                            </div>
+                        </div>
+
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+                            <button type="submit" class="btn btn-black" data-i18n="btnSaveSettings">حفظ الإعدادات</button>
+                            <button type="button" class="btn btn-danger-soft" onclick="app.confirmResetStore()" data-i18n="btnResetStore">إعادة ضبط بيانات المتجر الافتراضية</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BLACK FOOTER WITH IPHONE SAFARI CLEARANCE ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div style="display:flex;flex-direction:column;align-items:inherit;gap:8px;">
+                <svg class="brand-logo-svg footer-size" style="color:var(--white);" aria-label="SAM"><use href="#sam-logo-mark"></use></svg>
+                <p data-i18n="footerTagline">ستريت وير مصري بخامات أصلية — توصيل سريع لجميع المحافظات.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;">
+                <a href="#catalog" class="footer-link" onclick="app.showStorefront()" data-i18n="footerShop">الكولكشن</a>
+                <a id="footer-wa-link" href="https://wa.me/201284095805" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:var(--whatsapp);">
+                    💬 WhatsApp (<span id="footer-wa-num" class="ltr-num">01284095805</span>)
+                </a>
+                <button type="button" class="footer-link" onclick="app.openAdminAuth()" data-i18n="headerAdmin">لوحة التحكم</button>
+            </div>
+            <div>
+                <span class="ltr-num">© 2026 SAM EGYPT. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PRODUCT DETAIL MODAL ==================== -->
+    <div id="product-modal" class="modal-backdrop hidden" onclick="app.closeBackdrop(event, 'product-modal')">
+        <div class="modal-card modal-card-lg" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 id="pm-header-title" class="modal-title">تفاصيل القطعة</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('product-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body" id="product-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: SHOPPING CART MODAL ==================== -->
+    <div id="cart-modal" class="modal-backdrop hidden" onclick="app.closeBackdrop(event, 'cart-modal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="cartModalTitle">سلة التسوق</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('cart-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body" id="cart-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: CHECKOUT MODAL ==================== -->
+    <div id="checkout-modal" class="modal-backdrop hidden" onclick="app.closeBackdrop(event, 'checkout-modal')">
+        <div class="modal-card modal-card-lg" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="checkoutModalTitle">إتمام الطلب والشحن</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('checkout-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="checkout-error-banner" class="checkout-error-banner hidden"></div>
+
+                <form id="checkout-form" onsubmit="app.submitOrder(event)" novalidate>
+                    <h4 class="form-section-title" data-i18n="coShippingHead">1. بيانات الشحن والتوصيل</h4>
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="coNameLbl">الاسم بالكامل *</label>
+                            <input type="text" id="co-name" class="form-input" placeholder="أحمد محمد علي" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="coPhoneLbl">رقم الموبايل (واتساب / اتصال) *</label>
+                            <input type="tel" id="co-phone" class="form-input ltr-num" placeholder="01012345678" maxlength="11" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="coGovLbl">المحافظة *</label>
+                            <select id="co-gov" class="form-select" onchange="app.updateCheckoutSummary()" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="coAddrLbl">العنوان بالتفصيل (المنطقة، الشارع، رقم العقار) *</label>
+                            <input type="text" id="co-address" class="form-input" placeholder="مثال: مدينة نصر - شارع عباس العقاد - عمارة 12" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="coNotesLbl">ملاحظات إضافية للمندوب (اختياري)</label>
+                            <input type="text" id="co-notes" class="form-input" placeholder="مثال: الاتصال قبل الوصول بنصف ساعة">
+                        </div>
+                    </div>
+
+                    <h4 class="form-section-title" data-i18n="coPayHead">2. طريقة الدفع</h4>
+                    <div class="payment-cards">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="cod" checked onchange="app.onPaymentChange()">
+                            <div class="payment-card-ui">
+                                <span class="payment-radio-dot"></span>
+                                <div>
+                                    <div style="font-weight:900;font-size:14px;" data-i18n="payCodTitle">💵 الدفع عند الاستلام (COD)</div>
+                                    <div style="font-size:12px;color:var(--zinc-500);" data-i18n="payCodSub">ادفع كاش لمندوب الشحن عند استلام أوردرك</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="vodafone" onchange="app.onPaymentChange()">
+                            <div class="payment-card-ui">
+                                <span class="payment-radio-dot"></span>
+                                <div>
+                                    <div style="font-weight:900;font-size:14px;" data-i18n="payVfTitle">📱 فودافون كاش (Vodafone Cash)</div>
+                                    <div style="font-size:12px;color:var(--zinc-500);" data-i18n="payVfSub">حوّل المبلغ وارفع صورة إيصال التحويل لتأكيد الأوردر فوراً</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="instapay" onchange="app.onPaymentChange()">
+                            <div class="payment-card-ui">
+                                <span class="payment-radio-dot"></span>
+                                <div>
+                                    <div style="font-weight:900;font-size:14px;" data-i18n="payIpTitle">⚡ إنستاباي (InstaPay)</div>
+                                    <div style="font-size:12px;color:var(--zinc-500);" data-i18n="payIpSub">تحويل لحظي عبر إنستاباي مع إرفاق سكرين شوت التحويل</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Transfer Details & Required Receipt Upload Box -->
+                    <div id="transfer-details-box" class="transfer-box hidden">
+                        <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;" id="transfer-instruction-text"></div>
+                        <div class="transfer-number-row">
+                            <span class="transfer-num-val" id="transfer-target-value"></span>
+                            <button type="button" class="btn btn-black btn-sm" onclick="app.copyTransferTarget()" data-i18n="btnCopy">نسخ الرقم</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="lblUploadReceipt">ارفع صورة إيصال التحويل (Screenshot) *</label>
+                            <input type="file" id="co-receipt-file" accept="image/*" class="form-input" style="padding:8px;" onchange="app.handleReceiptUpload(event)">
+                        </div>
+
+                        <div id="receipt-preview-wrap" class="receipt-preview-box hidden">
+                            <img id="receipt-preview-img" src="" alt="Receipt Preview">
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:12.5px;font-weight:900;color:var(--success);" data-i18n="receiptUploadedOk">✓ تم إرفاق صورة التحويل بنجاح</div>
+                                <div style="font-size:11.5px;color:var(--zinc-700);" id="receipt-file-name"></div>
+                            </div>
+                            <button type="button" class="btn btn-danger-soft btn-sm" onclick="app.clearReceiptUpload()">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Order Cost Breakdown -->
+                    <div class="summary-box" id="checkout-summary-box"></div>
+
+                    <button type="submit" id="btn-submit-order" class="btn btn-black btn-full btn-lg" data-i18n="btnConfirmOrder">تأكيد الطلب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: ORDER CONFIRMATION MODAL ==================== -->
+    <div id="order-success-modal" class="modal-backdrop hidden" onclick="app.closeBackdrop(event, 'order-success-modal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="orderSuccessTitle">تم استلام طلبك بنجاح!</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('order-success-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body" id="order-success-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: ADMIN AUTH MODAL (ZERO PIN HINTS) ==================== -->
+    <div id="admin-auth-modal" class="modal-backdrop hidden" onclick="app.closeBackdrop(event, 'admin-auth-modal')">
+        <div class="modal-card modal-card-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="authModalTitle">دخول لوحة تحكم الإدارة</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('admin-auth-modal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body-compact">
+                <div style="text-align:center;margin-bottom:16px;">
+                    <svg class="brand-logo-svg modal-size" style="color:var(--black);" aria-hidden="true"><use href="#sam-logo-mark"></use></svg>
+                    <p style="font-size:13.5px;font-weight:800;color:var(--zinc-700);margin-top:10px;" data-i18n="authSubtitle">أدخل الرقم السري للإدارة</p>
+                </div>
+                <form onsubmit="app.verifyAdminPin(event)">
+                    <div class="form-group" style="margin-bottom:14px;">
+                        <input type="password" inputmode="numeric" id="admin-pin-input" class="form-input ltr-num" style="text-align:center;font-size:20px;letter-spacing:4px;" placeholder="••••" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn btn-black btn-full" data-i18n="btnEnterAdmin">دخول اللوحة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 6: ZOOM LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="modal-backdrop hidden" style="z-index:1200;background:rgba(0,0,0,0.92);" onclick="app.closeModal('lightbox-modal')">
+        <div style="position:relative;max-width:92vw;max-height:88dvh;margin:auto;display:flex;flex-direction:column;align-items:center;" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" style="position:absolute;top:-48px;inset-inline-end:0;background:var(--white);color:var(--black);" onclick="app.closeModal('lightbox-modal')">✕</button>
+            <img id="lightbox-img" src="" alt="Zoomed View" style="max-width:92vw;max-height:82dvh;border-radius:14px;object-fit:contain;background:var(--black);border:1px solid rgba(255,255,255,0.2);">
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 7: CUSTOM CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="modal-backdrop hidden" style="z-index:1300;" onclick="app.closeBackdrop(event, 'confirm-modal')">
+        <div class="modal-card modal-card-sm" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirm-modal-title">تأكيد الإجراء</h3>
+                <button type="button" class="modal-close" onclick="app.closeModal('confirm-modal')">✕</button>
+            </div>
+            <div class="modal-body-compact">
+                <p id="confirm-modal-msg" style="font-size:14px;color:var(--zinc-700);margin-bottom:18px;line-height:1.6;"></p>
+                <div style="display:flex;gap:10px;">
+                    <button type="button" id="confirm-modal-yes" class="btn btn-danger btn-full">تأكيد</button>
+                    <button type="button" class="btn btn-outline btn-full" onclick="app.closeModal('confirm-modal')" data-i18n="btnCancel">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIVE FIREBASE FIRESTORE + STOREFRONT ENGINE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            getDoc,
+            getDocs,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        /* Capture pristine HTML before dynamic DOM mutations for standalone backup export */
+        const INITIAL_PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        /* === SAM_BAKED_CONFIG_START === */
+        const BAKED_CONFIG = null;
+        /* === SAM_BAKED_CONFIG_END === */
+
+        /* ---------------------------------------------------------------------
+           1. DETERMINISTIC SALTED PIN HASHING (ZERO PLAINTEXT PIN IN CODE OR DOM)
+           --------------------------------------------------------------------- */
+        function hashPin(pin) {
+            const raw = 'SAM#EG#' + String(pin || '').trim();
+            let a = 17;
+            let b = 29;
+            for (let i = 0; i < raw.length; i++) {
+                const code = raw.charCodeAt(i);
+                a = (a * 33 + code) % 1000003;
+                b = (b * 37 + code) % 1000033;
+            }
+            return a.toString(16).padStart(5, '0') + '-' + b.toString(16).padStart(5, '0');
+        }
+
+        const DEFAULT_PIN_HASH = '4c2ab-7fa6f';
+
+        /* ---------------------------------------------------------------------
+           2. FIREBASE CONFIGURATION & SAFE CLOUD INITIALIZATION
+           --------------------------------------------------------------------- */
+        const firebaseConfig = {
+            apiKey: "AIzaSyAA1bz7qsLSxwGfrpJNJYYE1p7D8OdtPbc",
+            authDomain: "sam-store-9a7b5.firebaseapp.com",
+            projectId: "sam-store-9a7b5",
+            storageBucket: "sam-store-9a7b5.firebasestorage.app",
+            messagingSenderId: "279113583683",
+            appId: "1:279113583683:web:b8338dcfd9f4ead70c18f6",
+            measurementId: "G-KKN7SC1XYY"
+        };
+
+        let db = null;
+        try {
+            const firebaseApp = initializeApp(firebaseConfig);
+            db = getFirestore(firebaseApp);
+        } catch (err) {
+            console.warn("Firebase init fallback to local mode:", err);
+        }
+
+        /* ---------------------------------------------------------------------
+           3. SAFE STORAGE WRAPPER (NEVER CRASHES IN SANDBOXED IFRAMES / SAFARI)
+           --------------------------------------------------------------------- */
+        const memoryStore = {};
+        const safeStorage = {
+            get(key) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    if (val !== null && val !== undefined) {
+                        memoryStore[key] = val;
+                        return val;
+                    }
+                } catch (e) {
+                    /* Sandboxed iframe or private browsing fallback */
+                }
+                return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+            },
+            set(key, value) {
+                const strVal = typeof value === 'string' ? value : JSON.stringify(value);
+                memoryStore[key] = strVal;
+                try {
+                    window.localStorage.setItem(key, strVal);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'sam_cloud_v2_products',
+            ORDERS: 'sam_cloud_v2_orders',
+            SHIPPING: 'sam_cloud_v2_shipping',
+            SETTINGS: 'sam_cloud_v2_settings',
+            CART: 'sam_cloud_v2_cart',
+            LANG: 'sam_cloud_v2_lang'
+        };
+
+        /* ---------------------------------------------------------------------
+           4. EXACT DEFAULT CATALOG, 27 GOVERNORATES & PAYMENT SETTINGS
+           --------------------------------------------------------------------- */
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'sam-crewneck',
+                nameAr: 'كرونيك SAM',
+                nameEn: 'SAM Heavyweight Crewneck',
+                descAr: 'قطن مصري تقيل 450 جرام، قصة بوكسي مريحة وتطريز عالي الجودة.',
+                descEn: '450GSM heavyweight Egyptian cotton, boxy drop-shoulder fit with crisp embroidery.',
+                price: 850,
+                oldPrice: 1100,
+                sizes: ['L'],
+                sizeNoteAr: 'مقاس L فقط',
+                sizeNoteEn: 'Only L Available',
+                image: 'https://i.ibb.co/fYzw1w3h/IMG-20261130-WA0021.jpg',
+                sortOrder: 1
+            },
+            {
+                id: 'sam-zip-hoodie',
+                nameAr: 'هودي سوستة SAM',
+                nameEn: 'SAM Boxy Zip-Up Hoodie',
+                descAr: 'هودي سوستة شتوي تقيل مبطن ميلتون، سحاب معدني متين وطباعة ظهر مميزة.',
+                descEn: 'Heavyweight winter fleece zip-up hoodie, durable metal zipper and bold back graphic.',
+                price: 1100,
+                oldPrice: 1300,
+                sizes: ['L', 'XL'],
+                sizeNoteAr: 'متاح L و XL فقط',
+                sizeNoteEn: 'L & XL Only',
+                image: 'https://i.ibb.co/Q7z5Z182/IMG-20261130-WA0023.jpg',
+                sortOrder: 2
+            }
+        ];
+
+        const DEFAULT_GOVERNORATES = [
+            { id: 'cairo', ar: 'القاهرة', en: 'Cairo', fee: 60 },
+            { id: 'giza', ar: 'الجيزة', en: 'Giza', fee: 60 },
+            { id: 'alexandria', ar: 'الإسكندرية', en: 'Alexandria', fee: 70 },
+            { id: 'gharbia', ar: 'الغربية', en: 'Gharbia', fee: 75 },
+            { id: 'dakahlia', ar: 'الدقهلية', en: 'Dakahlia', fee: 75 },
+            { id: 'sharqia', ar: 'الشرقية', en: 'Sharqia', fee: 75 },
+            { id: 'menofia', ar: 'المنوفية', en: 'Monufia', fee: 75 },
+            { id: 'qalyubia', ar: 'القليوبية', en: 'Qalyubia', fee: 75 },
+            { id: 'kafr_el_sheikh', ar: 'كفر الشيخ', en: 'Kafr El Sheikh', fee: 75 },
+            { id: 'beheira', ar: 'البحيرة', en: 'Beheira', fee: 75 },
+            { id: 'damietta', ar: 'دمياط', en: 'Damietta', fee: 75 },
+            { id: 'port_said', ar: 'بورسعيد', en: 'Port Said', fee: 75 },
+            { id: 'ismailia', ar: 'الإسماعيلية', en: 'Ismailia', fee: 75 },
+            { id: 'suez', ar: 'السويس', en: 'Suez', fee: 75 },
+            { id: 'fayoum', ar: 'الفيوم', en: 'Faiyum', fee: 85 },
+            { id: 'beni_suef', ar: 'بني سويف', en: 'Beni Suef', fee: 85 },
+            { id: 'minya', ar: 'المنيا', en: 'Minya', fee: 85 },
+            { id: 'assiut', ar: 'أسيوط', en: 'Assiut', fee: 90 },
+            { id: 'sohag', ar: 'سوهاج', en: 'Sohag', fee: 90 },
+            { id: 'qena', ar: 'قنا', en: 'Qena', fee: 90 },
+            { id: 'luxor', ar: 'الأقصر', en: 'Luxor', fee: 95 },
+            { id: 'aswan', ar: 'أسوان', en: 'Aswan', fee: 95 },
+            { id: 'red_sea', ar: 'البحر الأحمر', en: 'Red Sea', fee: 95 },
+            { id: 'matrouh', ar: 'مطروح', en: 'Matrouh', fee: 90 },
+            { id: 'new_valley', ar: 'الوادي الجديد', en: 'New Valley', fee: 95 },
+            { id: 'north_sinai', ar: 'شمال سيناء', en: 'North Sinai', fee: 95 },
+            { id: 'south_sinai', ar: 'جنوب سيناء', en: 'South Sinai', fee: 95 }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            vodafoneCash: '01284095805',
+            instapay: '01274190086',
+            whatsapp: '01284095805',
+            adminPinHash: DEFAULT_PIN_HASH
+        };
+
+        /* Clean inline SVG fallback if an image fails to load offline */
+        function getFallbackGarmentSvg(productId) {
+            const isHoodie = String(productId || '').indexOf('hoodie') !== -1;
+            if (isHoodie) {
+                return '<svg viewBox="0 0 240 300" width="160" height="200" fill="none" aria-hidden="true">' +
+                    '<rect x="20" y="20" width="200" height="260" rx="20" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>' +
+                    '<path d="M88 68 C88 42 152 42 152 68 L184 88 L170 198 L152 198 L152 246 L88 246 L88 198 L70 198 L56 88 Z" fill="#27272a" stroke="#ffffff" stroke-width="2.5"/>' +
+                    '<line x1="120" y1="74" x2="120" y2="246" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+                    '<text x="120" y="155" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="14" letter-spacing="2">SAM ZIP</text>' +
+                    '</svg>';
+            }
+            return '<svg viewBox="0 0 240 300" width="160" height="200" fill="none" aria-hidden="true">' +
+                '<rect x="20" y="20" width="200" height="260" rx="20" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>' +
+                '<path d="M92 68 C104 82 136 82 148 68 L184 88 L170 198 L152 198 L152 246 L88 246 L88 198 L70 198 L56 88 Z" fill="#27272a" stroke="#ffffff" stroke-width="2.5"/>' +
+                '<text x="120" y="155" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="14" letter-spacing="2">SAM CREW</text>' +
+                '</svg>';
+        }
+
+        /* ---------------------------------------------------------------------
+           5. BILINGUAL DICTIONARY (ARABIC / ENGLISH — ZERO PIN HINTS)
+           --------------------------------------------------------------------- */
+        const I18N = {
+            ar: {
+                headerAdmin: 'لوحة التحكم',
+                headerCart: 'السلة',
+                heroBadge: 'عروض الدروب الجديد — خصومات محدودة',
+                heroTitle: 'مجموعة SAM الجديدة — شحن لجميع محافظات مصر',
+                heroCtaShop: 'تسوّق الكولكشن الآن',
+                trustShipping: '🚚 شحن لـ 27 محافظة',
+                trustCod: '💵 دفع عند الاستلام',
+                trustWallet: '📱 كاش & إنستاباي',
+                catalogTitle: 'القطع المتاحة الآن',
+                catalogSub: 'خامات شتوي تقيلة ومقاسات محدودة — اختر قطعتك واطلبها أونلاين',
+                egp: 'ج.م',
+                chooseSizeBtn: 'اختيار المقاس والطلب',
+                zoomHint: '🔍 اضغط للتكبير',
+                selectSizeLbl: 'اختر المقاس:',
+                quantityLbl: 'الكمية:',
+                addToCartBtn: 'أضف للسلة',
+                buyNowBtn: 'اطلب الآن',
+                cartModalTitle: 'سلة التسوق',
+                emptyCartTitle: 'سلة التسوق فارغة حالياً',
+                emptyCartSub: 'اختر قطعتك المفضلة من كولكشن SAM الجديد',
+                browseStoreBtn: 'تصفح المنتجات',
+                subtotalLbl: 'إجمالي المنتجات:',
+                shippingNoteCart: 'يُحسب الشحن حسب المحافظة في الخطوة التالية',
+                proceedCheckoutBtn: 'إتمام الطلب',
+                checkoutModalTitle: 'إتمام الطلب والشحن',
+                coShippingHead: '1. بيانات الشحن والتوصيل',
+                coNameLbl: 'الاسم بالكامل *',
+                coPhoneLbl: 'رقم الموبايل (واتساب / اتصال) *',
+                coGovLbl: 'المحافظة *',
+                coAddrLbl: 'العنوان بالتفصيل (المنطقة، الشارع، رقم العقار) *',
+                coNotesLbl: 'ملاحظات إضافية للمندوب (اختياري)',
+                coPayHead: '2. طريقة الدفع',
+                payCodTitle: '💵 الدفع عند الاستلام (COD)',
+                payCodSub: 'ادفع كاش لمندوب الشحن عند استلام أوردرك',
+                payVfTitle: '📱 فودافون كاش (Vodafone Cash)',
+                payVfSub: 'حوّل المبلغ وارفع صورة إيصال التحويل لتأكيد الأوردر فوراً',
+                payIpTitle: '⚡ إنستاباي (InstaPay)',
+                payIpSub: 'تحويل لحظي عبر إنستاباي مع إرفاق سكرين شوت التحويل',
+                btnCopy: 'نسخ الرقم',
+                lblUploadReceipt: 'ارفع صورة إيصال التحويل (Screenshot) *',
+                receiptUploadedOk: '✓ تم إرفاق صورة التحويل بنجاح',
+                btnConfirmOrder: 'تأكيد الطلب',
+                shippingFeeLbl: 'مصاريف الشحن',
+                grandTotalLbl: 'الإجمالي النهائي',
+                orderSuccessTitle: 'تم استلام طلبك بنجاح!',
+                authModalTitle: 'دخول لوحة تحكم الإدارة',
+                authSubtitle: 'أدخل الرقم السري للإدارة',
+                btnEnterAdmin: 'دخول اللوحة',
+                adminTitle: 'لوحة تحكم SAM',
+                adminSubtitle: 'إدارة الطلبات، المنتجات، أسعار الشحن، وإعدادات الدفع لايف',
+                cloudOnline: '🟢 متصل بالسحابة لايف',
+                cloudOffline: '🟡 وضع محلي (غير متصل بالسحابة)',
+                btnExportHtml: '📥 تصدير نسخة احتياطية HTML',
+                btnExportHtmlShort: '📥 تصدير HTML',
+                tapChooseGallery: 'اضغط لاختيار صورة من الموبايل (ضغط تلقائي)',
+                imgReadyPreview: '✓ الصورة جاهزة',
+                adminBackStore: 'العودة للمتجر',
+                adminLogout: 'تسجيل خروج',
+                tabOrders: '📦 الطلبات',
+                tabProducts: '👕 المنتجات',
+                tabShipping: '🚚 أسعار الشحن',
+                tabSettings: '⚙️ الإعدادات والدفع',
+                addProductTitle: 'إضافة منتج جديد',
+                editProductTitle: 'تعديل المنتج',
+                lblNameAr: 'اسم المنتج (عربي) *',
+                lblNameEn: 'Product Name (English) *',
+                lblDescAr: 'الوصف (عربي)',
+                lblDescEn: 'Description (English)',
+                lblPrice: 'السعر الحالي (ج.م) *',
+                lblOldPrice: 'السعر قبل الخصم (اختياري)',
+                lblSizes: 'المقاسات المتاحة *',
+                lblProductImg: 'صورة المنتج (رابط مباشر أو من استوديو الموبايل)',
+                btnSaveProduct: 'حفظ المنتج ونشره',
+                btnCancelEdit: 'إلغاء التعديل',
+                currentProductsTitle: 'المنتجات المعروضة بالمتجر',
+                shippingTitle: 'أسعار الشحن لجميع محافظات مصر (27 محافظة)',
+                shippingSub: 'عدّل تكلفة الشحن بالجنيه المصري ثم اضغط حفظ لتحديثها عند كل الزباين',
+                btnSaveShipping: 'حفظ أسعار الشحن',
+                settingsTitle: 'إعدادات الدفع والتواصل والأمان',
+                lblVodafone: 'رقم فودافون كاش (Vodafone Cash)',
+                lblInstapay: 'رقم / عنوان إنستاباي (InstaPay)',
+                lblWhatsapp: 'رقم واتساب المتجر (WhatsApp)',
+                lblAdminPin: 'تغيير الرقم السري للإدارة (اختياري)',
+                pinNewPlaceholder: 'أدخل رقماً سرياً جديداً',
+                btnSaveSettings: 'حفظ الإعدادات',
+                btnResetStore: 'إعادة ضبط بيانات المتجر الافتراضية',
+                footerTagline: 'ستريت وير مصري بخامات أصلية — توصيل سريع لجميع المحافظات.',
+                footerShop: 'الكولكشن',
+                btnCancel: 'إلغاء'
+            },
+            en: {
+                headerAdmin: 'Admin Panel',
+                headerCart: 'Cart',
+                heroBadge: 'NEW DROP OFFERS — LIMITED STOCK',
+                heroTitle: 'New SAM Collection — Nationwide Shipping Across Egypt',
+                heroCtaShop: 'Shop Collection Now',
+                trustShipping: '🚚 27 Governorates',
+                trustCod: '💵 Cash on Delivery',
+                trustWallet: '📱 Cash & InstaPay',
+                catalogTitle: 'Available Pieces',
+                catalogSub: 'Heavyweight winter fleece & limited sizing — order online in seconds',
+                egp: 'EGP',
+                chooseSizeBtn: 'Select Size & Order',
+                zoomHint: '🔍 Tap to Zoom',
+                selectSizeLbl: 'Select Size:',
+                quantityLbl: 'Quantity:',
+                addToCartBtn: 'Add to Cart',
+                buyNowBtn: 'Order Now',
+                cartModalTitle: 'Shopping Bag',
+                emptyCartTitle: 'Your bag is currently empty',
+                emptyCartSub: 'Pick your favorite piece from the new SAM drop',
+                browseStoreBtn: 'Browse Collection',
+                subtotalLbl: 'Items Subtotal:',
+                shippingNoteCart: 'Shipping fee calculated by governorate at checkout',
+                proceedCheckoutBtn: 'Proceed to Checkout',
+                checkoutModalTitle: 'Checkout & Delivery',
+                coShippingHead: '1. Shipping & Delivery Details',
+                coNameLbl: 'Full Name *',
+                coPhoneLbl: 'Mobile Number (WhatsApp / Calls) *',
+                coGovLbl: 'Governorate *',
+                coAddrLbl: 'Detailed Street Address (Area, Street, Building) *',
+                coNotesLbl: 'Courier Notes (Optional)',
+                coPayHead: '2. Payment Method',
+                payCodTitle: '💵 Cash on Delivery (COD)',
+                payCodSub: 'Pay in cash when your order arrives at your doorstep',
+                payVfTitle: '📱 Vodafone Cash',
+                payVfSub: 'Transfer amount & upload transfer receipt screenshot',
+                payIpTitle: '⚡ InstaPay',
+                payIpSub: 'Instant transfer via InstaPay with screenshot upload',
+                btnCopy: 'Copy Number',
+                lblUploadReceipt: 'Upload Transfer Screenshot *',
+                receiptUploadedOk: '✓ Transfer receipt attached successfully',
+                btnConfirmOrder: 'Confirm Order',
+                shippingFeeLbl: 'Shipping Fee',
+                grandTotalLbl: 'Grand Total',
+                orderSuccessTitle: 'Order Placed Successfully!',
+                authModalTitle: 'Owner Admin Login',
+                authSubtitle: 'Enter Owner PIN',
+                btnEnterAdmin: 'Unlock Panel',
+                adminTitle: 'SAM Control Panel',
+                adminSubtitle: 'Manage live orders, products, shipping rates & payment settings',
+                cloudOnline: '🟢 Cloud Live Sync',
+                cloudOffline: '🟡 Local Sync (Offline Mode)',
+                btnExportHtml: '📥 Export HTML Backup',
+                btnExportHtmlShort: '📥 Export HTML',
+                tapChooseGallery: 'Tap to choose photo from phone (auto-compressed)',
+                imgReadyPreview: '✓ Photo ready',
+                adminBackStore: 'Back to Store',
+                adminLogout: 'Logout',
+                tabOrders: '📦 Orders',
+                tabProducts: '👕 Products',
+                tabShipping: '🚚 Shipping Rates',
+                tabSettings: '⚙️ Settings & Payment',
+                addProductTitle: 'Add New Product',
+                editProductTitle: 'Edit Product',
+                lblNameAr: 'Product Name (Arabic) *',
+                lblNameEn: 'Product Name (English) *',
+                lblDescAr: 'Description (Arabic)',
+                lblDescEn: 'Description (English)',
+                lblPrice: 'Current Price (EGP) *',
+                lblOldPrice: 'Old Price (Optional)',
+                lblSizes: 'Available Sizes *',
+                lblProductImg: 'Product Image (Direct URL or Phone Gallery)',
+                btnSaveProduct: 'Save & Publish Product',
+                btnCancelEdit: 'Cancel Edit',
+                currentProductsTitle: 'Live Storefront Products',
+                shippingTitle: 'Shipping Rates Across All 27 Egyptian Governorates',
+                shippingSub: 'Edit delivery fees in EGP and click Save to sync live for all customers',
+                btnSaveShipping: 'Save Shipping Rates',
+                settingsTitle: 'Payment, Contact & Security Settings',
+                lblVodafone: 'Vodafone Cash Number',
+                lblInstapay: 'InstaPay Number / Handle',
+                lblWhatsapp: 'Store WhatsApp Number',
+                lblAdminPin: 'Change Owner PIN (Optional)',
+                pinNewPlaceholder: 'Enter new PIN',
+                btnSaveSettings: 'Save Settings',
+                btnResetStore: 'Reset Store to Default Data',
+                footerTagline: 'Authentic Egyptian Streetwear — Fast Delivery Across All Governorates.',
+                footerShop: 'Collection',
+                btnCancel: 'Cancel'
+            }
+        };
+
+        /* ---------------------------------------------------------------------
+           6. MAIN STOREFRONT & CLOUD CONTROLLER (window.app)
+           --------------------------------------------------------------------- */
+        const app = {
+            state: {
+                lang: 'ar',
+                products: [],
+                orders: [],
+                shipping: [],
+                settings: { ...DEFAULT_SETTINGS },
+                cart: [],
+                selectedProductId: null,
+                selectedSize: 'L',
+                selectedQty: 1,
+                receiptDataUrl: '',
+                receiptFileName: '',
+                productImgDataUrl: '',
+                adminAuthed: false,
+                activeAdminTab: 'orders',
+                orderFilter: 'all',
+                cloudConnected: false,
+                initialOrdersLoaded: false,
+                knownOrderIds: new Set()
+            },
+
+            /* 1. INITIALIZATION */
+            init() {
+                this.loadLocalCache();
+                this.applyLanguage(this.state.lang, false);
+                this.renderProducts();
+                this.updateBadges();
+                this.populateGovernoratesSelect();
+                this.syncFooterWhatsapp();
+                this.initCloudSync();
+
+                /* Direct Owner URL Shortcut: ?admin=1 opens Owner PIN modal automatically */
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    if (params.get('admin') === '1') {
+                        setTimeout(() => this.openAdminAuth(), 150);
+                    }
+                } catch (e) {
+                    /* Ignore URLSearchParams errors */
+                }
+            },
+
+            parseSafeJson(raw) {
+                if (!raw) return null;
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    return null;
+                }
+            },
+
+            loadLocalCache() {
+                const seedProducts = (BAKED_CONFIG && Array.isArray(BAKED_CONFIG.products) && BAKED_CONFIG.products.length > 0)
+                    ? BAKED_CONFIG.products
+                    : DEFAULT_PRODUCTS;
+                const seedShipping = (BAKED_CONFIG && Array.isArray(BAKED_CONFIG.shippingRates) && BAKED_CONFIG.shippingRates.length > 0)
+                    ? BAKED_CONFIG.shippingRates
+                    : DEFAULT_GOVERNORATES;
+                const seedSettings = (BAKED_CONFIG && BAKED_CONFIG.settings)
+                    ? { ...DEFAULT_SETTINGS, ...BAKED_CONFIG.settings }
+                    : { ...DEFAULT_SETTINGS };
+
+                const savedLang = safeStorage.get(STORAGE_KEYS.LANG);
+                if (savedLang === 'en' || savedLang === 'ar') {
+                    this.state.lang = savedLang;
+                }
+
+                const parsedProducts = this.parseSafeJson(safeStorage.get(STORAGE_KEYS.PRODUCTS));
+                if (Array.isArray(parsedProducts) && parsedProducts.length > 0) {
+                    this.state.products = parsedProducts;
+                } else {
+                    this.state.products = JSON.parse(JSON.stringify(seedProducts));
+                    safeStorage.set(STORAGE_KEYS.PRODUCTS, this.state.products);
+                }
+
+                const parsedOrders = this.parseSafeJson(safeStorage.get(STORAGE_KEYS.ORDERS));
+                this.state.orders = Array.isArray(parsedOrders) ? parsedOrders : [];
+                this.state.orders.forEach(o => this.state.knownOrderIds.add(o.id));
+
+                const parsedShipping = this.parseSafeJson(safeStorage.get(STORAGE_KEYS.SHIPPING));
+                if (Array.isArray(parsedShipping) && parsedShipping.length > 0) {
+                    this.state.shipping = parsedShipping;
+                } else {
+                    this.state.shipping = JSON.parse(JSON.stringify(seedShipping));
+                    safeStorage.set(STORAGE_KEYS.SHIPPING, this.state.shipping);
+                }
+
+                const parsedSettings = this.parseSafeJson(safeStorage.get(STORAGE_KEYS.SETTINGS));
+                if (parsedSettings && typeof parsedSettings === 'object') {
+                    const merged = { ...seedSettings, ...parsedSettings };
+                    if (merged.adminPin) {
+                        merged.adminPinHash = hashPin(merged.adminPin);
+                        delete merged.adminPin;
+                    }
+                    if (!merged.adminPinHash) {
+                        merged.adminPinHash = DEFAULT_PIN_HASH;
+                    }
+                    this.state.settings = merged;
+                    safeStorage.set(STORAGE_KEYS.SETTINGS, this.state.settings);
+                } else {
+                    this.state.settings = { ...seedSettings, adminPinHash: seedSettings.adminPinHash || DEFAULT_PIN_HASH };
+                    safeStorage.set(STORAGE_KEYS.SETTINGS, this.state.settings);
+                }
+
+                const parsedCart = this.parseSafeJson(safeStorage.get(STORAGE_KEYS.CART));
+                this.state.cart = Array.isArray(parsedCart) ? parsedCart : [];
+            },
+
+            saveStorage(key, value) {
+                return safeStorage.set(key, value);
+            },
+
+            /* -----------------------------------------------------------------
+               2. LIVE FIREBASE FIRESTORE REAL-TIME SYNC
+               Collections: "orders", "products", and document "config/store"
+               ----------------------------------------------------------------- */
+            async initCloudSync() {
+                if (!db) {
+                    this.setCloudStatus(false);
+                    return;
+                }
+
+                try {
+                    /* A. Seed & Subscribe to "config/store" */
+                    const configRef = doc(db, 'config', 'store');
+                    const configSnap = await getDoc(configRef);
+
+                    if (!configSnap.exists()) {
+                        await setDoc(configRef, {
+                            shippingRates: this.state.shipping,
+                            settings: {
+                                vodafoneCash: this.state.settings.vodafoneCash,
+                                instapay: this.state.settings.instapay,
+                                whatsapp: this.state.settings.whatsapp,
+                                adminPinHash: this.state.settings.adminPinHash || DEFAULT_PIN_HASH
+                            },
+                            updatedAt: new Date().toISOString()
+                        });
+                    }
+
+                    onSnapshot(configRef, (docSnap) => {
+                        this.setCloudStatus(true);
+                        if (!docSnap.exists()) return;
+                        const data = docSnap.data() || {};
+
+                        if (Array.isArray(data.shippingRates) && data.shippingRates.length > 0) {
+                            this.state.shipping = data.shippingRates;
+                            this.saveStorage(STORAGE_KEYS.SHIPPING, this.state.shipping);
+                            this.populateGovernoratesSelect();
+                            if (!document.getElementById('admin-view').classList.contains('hidden') && this.state.activeAdminTab === 'shipping') {
+                                this.renderAdminShipping();
+                            }
+                        }
+
+                        if (data.settings && typeof data.settings === 'object') {
+                            const nextSettings = {
+                                ...this.state.settings,
+                                ...data.settings
+                            };
+                            if (nextSettings.adminPin) {
+                                nextSettings.adminPinHash = hashPin(nextSettings.adminPin);
+                                delete nextSettings.adminPin;
+                            }
+                            if (!nextSettings.adminPinHash) {
+                                nextSettings.adminPinHash = DEFAULT_PIN_HASH;
+                            }
+                            this.state.settings = nextSettings;
+                            this.saveStorage(STORAGE_KEYS.SETTINGS, this.state.settings);
+                            this.syncFooterWhatsapp();
+
+                            if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+                                this.onPaymentChange();
+                            }
+                            if (!document.getElementById('admin-view').classList.contains('hidden') && this.state.activeAdminTab === 'settings') {
+                                this.renderAdminSettings();
+                            }
+                        }
+                    }, (err) => {
+                        console.warn('Firestore config/store listener error:', err);
+                        this.setCloudStatus(false);
+                    });
+
+                    /* B. Seed & Subscribe to "products" collection */
+                    const productsColRef = collection(db, 'products');
+                    const initialProdsSnap = await getDocs(productsColRef);
+                    if (initialProdsSnap.empty) {
+                        for (let i = 0; i < this.state.products.length; i++) {
+                            const prod = { ...this.state.products[i], sortOrder: i + 1 };
+                            await setDoc(doc(db, 'products', prod.id), prod);
+                        }
+                    }
+
+                    onSnapshot(productsColRef, (querySnap) => {
+                        this.setCloudStatus(true);
+                        if (querySnap.empty) return;
+                        const cloudProds = [];
+                        querySnap.forEach(docItem => {
+                            const p = docItem.data();
+                            if (p && p.id) cloudProds.push(p);
+                        });
+                        cloudProds.sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+
+                        if (cloudProds.length > 0) {
+                            this.state.products = cloudProds;
+                            this.saveStorage(STORAGE_KEYS.PRODUCTS, this.state.products);
+                            this.renderProducts();
+                            if (!document.getElementById('admin-view').classList.contains('hidden') && this.state.activeAdminTab === 'products') {
+                                this.renderAdminProducts();
+                            }
+                        }
+                    }, (err) => {
+                        console.warn('Firestore products listener error:', err);
+                        this.setCloudStatus(false);
+                    });
+
+                    /* C. Subscribe to "orders" collection (real-time incoming orders) */
+                    const ordersColRef = collection(db, 'orders');
+                    onSnapshot(ordersColRef, (querySnap) => {
+                        this.setCloudStatus(true);
+                        const cloudOrders = [];
+                        querySnap.forEach(docItem => {
+                            const d = docItem.data();
+                            if (d && d.id) cloudOrders.push(d);
+                        });
+
+                        cloudOrders.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+                        if (this.state.initialOrdersLoaded) {
+                            cloudOrders.forEach(ord => {
+                                if (!this.state.knownOrderIds.has(ord.id)) {
+                                    this.state.knownOrderIds.add(ord.id);
+                                    this.playOrderChime();
+                                    const isAr = this.state.lang === 'ar';
+                                    this.showToast({
+                                        title: isAr ? `🔥 طلب جديد لايف #${ord.id}` : `🔥 Live New Order #${ord.id}`,
+                                        pill: `${ord.grandTotal} ${this.t('egp')}`,
+                                        sub: `${ord.customer?.name || ''} • ${isAr ? (ord.customer?.govAr || '') : (ord.customer?.govEn || '')}`,
+                                        type: 'order',
+                                        duration: 6000
+                                    });
+                                }
+                            });
+                        } else {
+                            cloudOrders.forEach(ord => this.state.knownOrderIds.add(ord.id));
+                            this.state.initialOrdersLoaded = true;
+                        }
+
+                        this.state.orders = cloudOrders;
+                        this.saveStorage(STORAGE_KEYS.ORDERS, this.state.orders);
+                        this.updateBadges();
+
+                        if (!document.getElementById('admin-view').classList.contains('hidden') && this.state.activeAdminTab === 'orders') {
+                            this.renderAdminOrders();
+                        }
+                    }, (err) => {
+                        console.warn('Firestore orders listener error:', err);
+                        this.setCloudStatus(false);
+                    });
+                } catch (err) {
+                    console.warn('Cloud sync setup error:', err);
+                    this.setCloudStatus(false);
+                }
+            },
+
+            async saveStoreConfigToCloud() {
+                this.saveStorage(STORAGE_KEYS.SHIPPING, this.state.shipping);
+                this.saveStorage(STORAGE_KEYS.SETTINGS, this.state.settings);
+
+                if (!db) return false;
+                try {
+                    await setDoc(doc(db, 'config', 'store'), {
+                        shippingRates: this.state.shipping,
+                        settings: {
+                            vodafoneCash: this.state.settings.vodafoneCash,
+                            instapay: this.state.settings.instapay,
+                            whatsapp: this.state.settings.whatsapp,
+                            adminPinHash: this.state.settings.adminPinHash || DEFAULT_PIN_HASH
+                        },
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    this.setCloudStatus(true);
+                    return true;
+                } catch (err) {
+                    console.warn('Failed to push config/store to Firestore:', err);
+                    this.setCloudStatus(false);
+                    return false;
+                }
+            },
+
+            setCloudStatus(isOnline) {
+                this.state.cloudConnected = isOnline;
+                const badge = document.getElementById('cloud-status-badge');
+                if (!badge) return;
+                if (isOnline) {
+                    badge.classList.remove('offline');
+                    badge.textContent = this.t('cloudOnline');
+                } else {
+                    badge.classList.add('offline');
+                    badge.textContent = this.t('cloudOffline');
+                }
+            },
+
+            /* Subtle Web Audio API chime for incoming live orders */
+            playOrderChime() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const now = ctx.currentTime;
+
+                    const osc1 = ctx.createOscillator();
+                    const gain1 = ctx.createGain();
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(660, now);
+                    osc1.frequency.setValueAtTime(880, now + 0.14);
+                    gain1.gain.setValueAtTime(0.12, now);
+                    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc1.connect(gain1);
+                    gain1.connect(ctx.destination);
+                    osc1.start(now);
+                    osc1.stop(now + 0.44);
+                } catch (e) {
+                    /* Browser autoplay restriction ignored gracefully */
+                }
+            },
+
+            /* Offscreen HTML5 Canvas Image Compression (<250KB JPEG base64) */
+            compressImageToDataUrl(file, maxDimension = 600, quality = 0.62) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('File read error'));
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error('Image decode error'));
+                        img.onload = () => {
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxDimension || h > maxDimension) {
+                                if (w >= h) {
+                                    h = Math.round((h * maxDimension) / w);
+                                    w = maxDimension;
+                                } else {
+                                    w = Math.round((w * maxDimension) / h);
+                                    h = maxDimension;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+
+                            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                            /* Guarantee <250KB payload for fast Firestore sync */
+                            if (dataUrl.length > 240000) {
+                                dataUrl = canvas.toDataURL('image/jpeg', 0.44);
+                            }
+                            resolve(dataUrl);
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            },
+
+            /* Export Standalone HTML backup with current products, shipping & hashed settings baked in */
+            exportStandaloneHtml() {
+                const isAr = this.state.lang === 'ar';
+                const bakedPayload = {
+                    products: this.state.products,
+                    shippingRates: this.state.shipping,
+                    settings: {
+                        vodafoneCash: this.state.settings.vodafoneCash,
+                        instapay: this.state.settings.instapay,
+                        whatsapp: this.state.settings.whatsapp,
+                        adminPinHash: this.state.settings.adminPinHash || DEFAULT_PIN_HASH
+                    }
+                };
+                const safeJson = JSON.stringify(bakedPayload).replace(/<\/script>/gi, '<\\/script>');
+                const replacementBlock = `/* === SAM_BAKED_CONFIG_START === */\n        const BAKED_CONFIG = ${safeJson};\n        /* === SAM_BAKED_CONFIG_END === */`;
+
+                const markerRegex = /\/\*\s*===\s*SAM_BAKED_CONFIG_START\s*===\s*\*\/[\s\S]*?\/\*\s*===\s*SAM_BAKED_CONFIG_END\s*===\s*\*\//;
+                const exportedHtml = INITIAL_PRISTINE_HTML.replace(markerRegex, replacementBlock);
+
+                const blob = new Blob([exportedHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+                this.showToast({
+                    title: isAr ? 'تم تصدير نسخة احتياطية (index.html)' : 'Exported standalone index.html backup!',
+                    sub: isAr ? 'الملف جاهز للرفع أو الحفظ بكافة الإعدادات والصور' : 'Ready to host or archive with all settings embedded',
+                    type: 'success',
+                    duration: 4200
+                });
+            },
+
+            /* Automatically format Egyptian 01284095805 -> 201284095805 */
+            formatWaNumber(raw) {
+                const digits = String(raw || '01284095805').replace(/\D+/g, '');
+                if (digits.startsWith('01') && digits.length === 11) {
+                    return '2' + digits;
+                }
+                if (digits.startsWith('20')) {
+                    return digits;
+                }
+                return digits || '201284095805';
+            },
+
+            syncFooterWhatsapp() {
+                const raw = this.state.settings.whatsapp || '01284095805';
+                const numEl = document.getElementById('footer-wa-num');
+                const linkEl = document.getElementById('footer-wa-link');
+                if (numEl) numEl.textContent = raw;
+                if (linkEl) linkEl.href = `https://wa.me/${this.formatWaNumber(raw)}`;
+            },
+
+            t(key) {
+                return (I18N[this.state.lang] && I18N[this.state.lang][key]) || I18N.ar[key] || key;
+            },
+
+            escapeHtml(str) {
+                if (str === null || str === undefined) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            },
+
+            /* 3. BILINGUAL SWITCHING */
+            toggleLanguage() {
+                const nextLang = this.state.lang === 'ar' ? 'en' : 'ar';
+                this.applyLanguage(nextLang, true);
+            },
+
+            applyLanguage(lang, rerender = true) {
+                this.state.lang = lang;
+                safeStorage.set(STORAGE_KEYS.LANG, lang);
+
+                const htmlEl = document.documentElement;
+                htmlEl.lang = lang;
+                htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+                const langBtn = document.getElementById('lang-toggle-btn');
+                if (langBtn) langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (key) el.textContent = this.t(key);
+                });
+
+                const pinInput = document.getElementById('set-pin');
+                if (pinInput) pinInput.placeholder = this.t('pinNewPlaceholder');
+
+                this.setCloudStatus(this.state.cloudConnected);
+
+                if (rerender) {
+                    this.renderProducts();
+                    this.populateGovernoratesSelect();
+                    if (!document.getElementById('cart-modal').classList.contains('hidden')) {
+                        this.renderCartModal();
+                    }
+                    if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+                        this.onPaymentChange();
+                        this.updateCheckoutSummary();
+                    }
+                    if (!document.getElementById('admin-view').classList.contains('hidden')) {
+                        this.renderAdminDashboard();
+                    }
+                }
+            },
+
+            /* 4. TOAST NOTIFICATIONS */
+            showToast({ title, sub = '', pill = '', type = 'default', duration = 3600 }) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = `toast ${type !== 'default' ? 'toast-' + type : ''}`;
+
+                const iconChar = type === 'order' ? '🔥' : type === 'error' ? '⚠️' : '✓';
+                toast.innerHTML = `
+                    <div class="toast-icon">${iconChar}</div>
+                    <div class="toast-body">
+                        <div class="toast-title">
+                            <span>${this.escapeHtml(title)}</span>
+                            ${pill ? `<span class="toast-pill">${this.escapeHtml(pill)}</span>` : ''}
+                        </div>
+                        ${sub ? `<div class="toast-sub">${this.escapeHtml(sub)}</div>` : ''}
+                    </div>
+                `;
+
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(-14px)';
+                    toast.style.transition = 'all 0.22s ease';
+                    setTimeout(() => toast.remove(), 240);
+                }, duration);
+            },
+
+            /* 5. MODAL HELPERS */
+            openModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('hidden');
+            },
+
+            closeModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            },
+
+            closeBackdrop(event, id) {
+                if (event.target && event.target.id === id) {
+                    this.closeModal(id);
+                }
+            },
+
+            openLightbox(src) {
+                if (!src) return;
+                const img = document.getElementById('lightbox-img');
+                img.src = src;
+                this.openModal('lightbox-modal');
+            },
+
+            showConfirm(message, onConfirm) {
+                document.getElementById('confirm-modal-title').textContent = this.state.lang === 'ar' ? 'تأكيد الإجراء' : 'Confirm Action';
+                document.getElementById('confirm-modal-msg').textContent = message;
+                const yesBtn = document.getElementById('confirm-modal-yes');
+                yesBtn.textContent = this.state.lang === 'ar' ? 'تأكيد' : 'Confirm';
+                yesBtn.onclick = () => {
+                    this.closeModal('confirm-modal');
+                    onConfirm();
+                };
+                this.openModal('confirm-modal');
+            },
+
+            /* Helper for size availability pill text */
+            getSizeBadgeText(product, isAr) {
+                if (isAr && (product.sizeNoteAr || product.sizeBadgeAr)) return product.sizeNoteAr || product.sizeBadgeAr;
+                if (!isAr && (product.sizeNoteEn || product.sizeBadgeEn)) return product.sizeNoteEn || product.sizeBadgeEn;
+                const sizes = product.sizes || [];
+                if (sizes.length === 1) {
+                    return isAr ? `مقاس ${sizes[0]} فقط` : `Only ${sizes[0]} Available`;
+                }
+                if (sizes.length === 2 && sizes.includes('L') && sizes.includes('XL')) {
+                    return isAr ? 'متاح L و XL فقط' : 'L & XL Only';
+                }
+                return '';
+            },
+
+            getDiscountPctText(product) {
+                if (product.oldPrice && Number(product.oldPrice) > Number(product.price) && Number(product.price) > 0) {
+                    const pct = Math.round(((Number(product.oldPrice) - Number(product.price)) / Number(product.oldPrice)) * 100);
+                    return pct > 0 ? `-${pct}%` : '';
+                }
+                return '';
+            },
+
+            /* 6. STOREFRONT PRODUCT GRID */
+            renderProducts() {
+                const grid = document.getElementById('products-grid');
+                if (!grid) return;
+
+                if (!Array.isArray(this.state.products) || this.state.products.length === 0) {
+                    this.state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    safeStorage.set(STORAGE_KEYS.PRODUCTS, this.state.products);
+                }
+
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+
+                grid.innerHTML = this.state.products.map(p => {
+                    const name = isAr ? p.nameAr : p.nameEn;
+                    const desc = isAr ? p.descAr : p.descEn;
+                    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['L'];
+                    const sizeBadge = this.getSizeBadgeText(p, isAr);
+                    const discountText = this.getDiscountPctText(p);
+                    const sizesHtml = sizes.map(sz => `<span class="size-chip-dark">${this.escapeHtml(sz)}</span>`).join('');
+                    const fallbackSvg = getFallbackGarmentSvg(p.id);
+
+                    return `
+                        <article class="product-card">
+                            <div class="product-media" onclick="app.openProductModal('${p.id}')">
+                                <img src="${this.escapeHtml(p.image || '')}" alt="${this.escapeHtml(name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <div class="product-fallback-svg">${fallbackSvg}</div>
+                                <div class="product-badge-row">
+                                    ${discountText ? `<span class="discount-badge ltr-num">${this.escapeHtml(discountText)}</span>` : '<span></span>'}
+                                    ${sizeBadge ? `<span class="size-top-badge">${this.escapeHtml(sizeBadge)}</span>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="product-info">
+                                <div>
+                                    <h3 class="product-name" onclick="app.openProductModal('${p.id}')">${this.escapeHtml(name)}</h3>
+                                    <p class="product-short-desc">${this.escapeHtml(desc)}</p>
+
+                                    <div class="product-price-block">
+                                        <div class="product-price-now ltr-num">${Number(p.price).toLocaleString()} <span>${egp}</span></div>
+                                        ${p.oldPrice && Number(p.oldPrice) > Number(p.price)
+                                            ? `<div class="product-price-old ltr-num">${Number(p.oldPrice).toLocaleString()} ${egp}</div>`
+                                            : ''}
+                                    </div>
+
+                                    <div class="product-sizes-row">
+                                        ${sizesHtml}
+                                        ${sizeBadge ? `<span class="size-only-pill">${this.escapeHtml(sizeBadge)}</span>` : ''}
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-black btn-full" onclick="app.openProductModal('${p.id}')">
+                                    ${this.t('chooseSizeBtn')}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            },
+
+            /* 7. PRODUCT DETAIL MODAL */
+            openProductModal(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+
+                this.state.selectedProductId = product.id;
+                const sizes = (Array.isArray(product.sizes) && product.sizes.length) ? product.sizes : ['L'];
+                this.state.selectedSize = sizes[0];
+                this.state.selectedQty = 1;
+
+                const isAr = this.state.lang === 'ar';
+                const name = isAr ? product.nameAr : product.nameEn;
+                const desc = isAr ? product.descAr : product.descEn;
+                const egp = this.t('egp');
+                const sizeBadge = this.getSizeBadgeText(product, isAr);
+                const discountText = this.getDiscountPctText(product);
+                const fallbackSvg = getFallbackGarmentSvg(product.id);
+
+                document.getElementById('pm-header-title').textContent = name;
+
+                const body = document.getElementById('product-modal-body');
+                body.innerHTML = `
+                    <div class="pm-grid">
+                        <div class="pm-image-wrap" onclick="app.openLightbox('${this.escapeHtml(product.image || '')}')">
+                            <img src="${this.escapeHtml(product.image || '')}" alt="${this.escapeHtml(name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="product-fallback-svg">${fallbackSvg}</div>
+                            <span class="zoom-hint-badge">${this.t('zoomHint')}</span>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:14px;">
+                            <div>
+                                ${sizeBadge ? `<span class="size-only-pill" style="display:inline-block;margin-bottom:8px;">${this.escapeHtml(sizeBadge)}</span>` : ''}
+                                <h3 style="font-size:21px;font-weight:900;line-height:1.3;">${this.escapeHtml(name)}</h3>
+                                <p style="font-size:13.5px;color:var(--zinc-500);margin-top:6px;line-height:1.6;">${this.escapeHtml(desc)}</p>
+                            </div>
+
+                            <div class="product-price-block" style="margin-top:0;">
+                                <div class="product-price-now ltr-num">${Number(product.price).toLocaleString()} <span>${egp}</span></div>
+                                ${product.oldPrice && Number(product.oldPrice) > Number(product.price)
+                                    ? `<div class="product-price-old ltr-num">${Number(product.oldPrice).toLocaleString()} ${egp}</div>`
+                                    : ''}
+                                ${discountText ? `<span class="discount-badge ltr-num">${this.escapeHtml(discountText)}</span>` : ''}
+                            </div>
+
+                            <div>
+                                <div class="form-label">${this.t('selectSizeLbl')}</div>
+                                <div class="size-selector" id="pm-size-pills">
+                                    ${sizes.map(sz => `
+                                        <button type="button" class="size-pill ${sz === this.state.selectedSize ? 'active' : ''}" onclick="app.selectModalSize('${sz}', this)">
+                                            ${this.escapeHtml(sz)}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="form-label" style="margin-bottom:6px;">${this.t('quantityLbl')}</div>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn" onclick="app.changeModalQty(-1)">−</button>
+                                    <span class="qty-val ltr-num" id="pm-qty-val">1</span>
+                                    <button type="button" class="qty-btn" onclick="app.changeModalQty(1)">+</button>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px;">
+                                <button type="button" class="btn btn-black btn-full" onclick="app.addFromModal(false)">
+                                    ${this.t('addToCartBtn')}
+                                </button>
+                                <button type="button" class="btn btn-outline btn-full" onclick="app.addFromModal(true)">
+                                    ${this.t('buyNowBtn')}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                this.openModal('product-modal');
+            },
+
+            selectModalSize(size, btnEl) {
+                this.state.selectedSize = size;
+                document.querySelectorAll('#pm-size-pills .size-pill').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+            },
+
+            changeModalQty(delta) {
+                const next = Math.max(1, Math.min(20, this.state.selectedQty + delta));
+                this.state.selectedQty = next;
+                const el = document.getElementById('pm-qty-val');
+                if (el) el.textContent = String(next);
+            },
+
+            addFromModal(goCheckout) {
+                const product = this.state.products.find(p => p.id === this.state.selectedProductId);
+                if (!product) return;
+
+                const existing = this.state.cart.find(
+                    item => item.productId === product.id && item.size === this.state.selectedSize
+                );
+
+                if (existing) {
+                    existing.qty += this.state.selectedQty;
+                } else {
+                    this.state.cart.push({
+                        productId: product.id,
+                        size: this.state.selectedSize,
+                        qty: this.state.selectedQty
+                    });
+                }
+
+                this.saveStorage(STORAGE_KEYS.CART, this.state.cart);
+                this.updateBadges();
+                this.closeModal('product-modal');
+
+                if (goCheckout) {
+                    this.openCheckout();
+                } else {
+                    const isAr = this.state.lang === 'ar';
+                    this.showToast({
+                        title: isAr ? 'تمت الإضافة للسلة' : 'Added to Bag',
+                        sub: `${isAr ? product.nameAr : product.nameEn} (${this.state.selectedSize}) × ${this.state.selectedQty}`,
+                        type: 'success'
+                    });
+                }
+            },
+
+            /* 8. CART MODAL */
+            updateBadges() {
+                const totalQty = this.state.cart.reduce((sum, item) => sum + item.qty, 0);
+                const cartBadge = document.getElementById('header-cart-badge');
+                if (cartBadge) cartBadge.textContent = String(totalQty);
+
+                const newOrdersCount = this.state.orders.filter(o => o.status === 'new').length;
+                const adminBadge = document.getElementById('admin-new-badge');
+                if (adminBadge) {
+                    adminBadge.textContent = String(newOrdersCount);
+                    adminBadge.classList.toggle('hidden', newOrdersCount === 0);
+                }
+                const tabBadge = document.getElementById('tab-orders-count');
+                if (tabBadge) tabBadge.textContent = String(this.state.orders.length);
+            },
+
+            getCartDetailed() {
+                return this.state.cart.map((item, idx) => {
+                    const prod = this.state.products.find(p => p.id === item.productId);
+                    if (!prod) return null;
+                    return {
+                        index: idx,
+                        product: prod,
+                        size: item.size,
+                        qty: item.qty,
+                        lineTotal: Number(prod.price) * item.qty
+                    };
+                }).filter(Boolean);
+            },
+
+            openCart() {
+                this.renderCartModal();
+                this.openModal('cart-modal');
+            },
+
+            renderCartModal() {
+                const body = document.getElementById('cart-modal-body');
+                if (!body) return;
+
+                const items = this.getCartDetailed();
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+
+                if (!items.length) {
+                    body.innerHTML = `
+                        <div style="text-align:center;padding:34px 12px;">
+                            <div style="font-size:44px;margin-bottom:10px;">🛍️</div>
+                            <h4 style="font-size:18px;font-weight:900;margin-bottom:6px;">${this.t('emptyCartTitle')}</h4>
+                            <p style="font-size:13px;color:var(--zinc-500);margin-bottom:20px;">${this.t('emptyCartSub')}</p>
+                            <button type="button" class="btn btn-black" onclick="app.closeModal('cart-modal')">${this.t('browseStoreBtn')}</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
+
+                body.innerHTML = `
+                    <div>
+                        ${items.map(item => {
+                            const name = isAr ? item.product.nameAr : item.product.nameEn;
+                            return `
+                                <div class="cart-item">
+                                    <div class="cart-thumb">
+                                        <img src="${this.escapeHtml(item.product.image || '')}" alt="${this.escapeHtml(name)}">
+                                    </div>
+                                    <div class="cart-item-info">
+                                        <div class="cart-item-name">${this.escapeHtml(name)}</div>
+                                        <div class="cart-item-meta">${isAr ? 'المقاس:' : 'Size:'} <strong>${this.escapeHtml(item.size)}</strong> • <span class="ltr-num">${Number(item.product.price)} ${egp}</span></div>
+                                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                                            <div class="qty-control" style="transform:scale(0.9);transform-origin:start;">
+                                                <button type="button" class="qty-btn" style="width:36px;height:36px;" onclick="app.updateCartQty(${item.index}, -1)">−</button>
+                                                <span class="qty-val ltr-num">${item.qty}</span>
+                                                <button type="button" class="qty-btn" style="width:36px;height:36px;" onclick="app.updateCartQty(${item.index}, 1)">+</button>
+                                            </div>
+                                            <div class="cart-item-price ltr-num">${item.lineTotal.toLocaleString()} ${egp}</div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="modal-close" style="width:36px;height:36px;color:var(--crimson);" onclick="app.removeCartItem(${item.index})" aria-label="Remove">🗑</button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="cart-summary-card">
+                        <div class="summary-row" style="font-size:15px;font-weight:900;color:var(--black);">
+                            <span>${this.t('subtotalLbl')}</span>
+                            <span class="ltr-num">${subtotal.toLocaleString()} ${egp}</span>
+                        </div>
+                        <p style="font-size:12px;color:var(--zinc-500);margin-bottom:14px;">${this.t('shippingNoteCart')}</p>
+                        <button type="button" class="btn btn-black btn-full btn-lg" onclick="app.openCheckout()">
+                            ${this.t('proceedCheckoutBtn')}
+                        </button>
+                    </div>
+                `;
+            },
+
+            updateCartQty(index, delta) {
+                if (!this.state.cart[index]) return;
+                const next = this.state.cart[index].qty + delta;
+                if (next <= 0) {
+                    this.state.cart.splice(index, 1);
+                } else {
+                    this.state.cart[index].qty = next;
+                }
+                this.saveStorage(STORAGE_KEYS.CART, this.state.cart);
+                this.updateBadges();
+                this.renderCartModal();
+            },
+
+            removeCartItem(index) {
+                this.state.cart.splice(index, 1);
+                this.saveStorage(STORAGE_KEYS.CART, this.state.cart);
+                this.updateBadges();
+                this.renderCartModal();
+            },
+
+            /* 9. CHECKOUT MODAL & LIVE CLOUD ORDER SUBMISSION */
+            populateGovernoratesSelect() {
+                const select = document.getElementById('co-gov');
+                if (!select) return;
+                const currentVal = select.value;
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+
+                select.innerHTML = this.state.shipping.map(g => {
+                    const label = isAr ? g.ar : g.en;
+                    return `<option value="${g.id}">${this.escapeHtml(label)} (${g.fee} ${egp})</option>`;
+                }).join('');
+
+                if (currentVal && this.state.shipping.some(g => g.id === currentVal)) {
+                    select.value = currentVal;
+                }
+            },
+
+            openCheckout() {
+                const items = this.getCartDetailed();
+                if (!items.length) {
+                    this.openCart();
+                    return;
+                }
+                this.closeModal('cart-modal');
+                this.populateGovernoratesSelect();
+                this.clearCheckoutErrors();
+                this.onPaymentChange();
+                this.updateCheckoutSummary();
+                this.openModal('checkout-modal');
+            },
+
+            onPaymentChange() {
+                const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cod';
+                const box = document.getElementById('transfer-details-box');
+                const instEl = document.getElementById('transfer-instruction-text');
+                const targetEl = document.getElementById('transfer-target-value');
+                const isAr = this.state.lang === 'ar';
+
+                if (method === 'cod') {
+                    box.classList.add('hidden');
+                    return;
+                }
+
+                box.classList.remove('hidden');
+                if (method === 'vodafone') {
+                    instEl.textContent = isAr
+                        ? 'حوّل إجمالي الطلب على رقم فودافون كاش التالي ثم ارفع صورة الإيصال:'
+                        : 'Transfer the order total to this Vodafone Cash number & upload receipt:';
+                    targetEl.textContent = this.state.settings.vodafoneCash || '01284095805';
+                } else if (method === 'instapay') {
+                    instEl.textContent = isAr
+                        ? 'حوّل إجمالي الطلب عبر إنستاباي على الرقم التالي ثم ارفع صورة الإيصال:'
+                        : 'Transfer via InstaPay to this number & upload transfer screenshot:';
+                    targetEl.textContent = this.state.settings.instapay || '01274190086';
+                }
+            },
+
+            copyTransferTarget() {
+                const text = document.getElementById('transfer-target-value')?.textContent || '';
+                if (!text) return;
+
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                } catch (e) {
+                    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+                }
+                document.body.removeChild(temp);
+
+                this.showToast({
+                    title: this.state.lang === 'ar' ? 'تم نسخ الرقم بنجاح' : 'Number copied to clipboard',
+                    sub: text,
+                    type: 'success',
+                    duration: 2400
+                });
+            },
+
+            /* Compress receipt screenshot via offscreen Canvas (<250KB JPEG base64) */
+            async handleReceiptUpload(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+
+                try {
+                    const dataUrl = await this.compressImageToDataUrl(file, 600, 0.62);
+                    this.state.receiptDataUrl = dataUrl;
+                    this.state.receiptFileName = file.name;
+                    document.getElementById('receipt-preview-img').src = dataUrl;
+                    document.getElementById('receipt-file-name').textContent = file.name;
+                    document.getElementById('receipt-preview-wrap').classList.remove('hidden');
+                    document.getElementById('co-receipt-file').classList.remove('field-invalid');
+                } catch (err) {
+                    this.showToast({
+                        title: this.state.lang === 'ar' ? 'تعذر قراءة الصورة' : 'Could not read image',
+                        type: 'error'
+                    });
+                }
+            },
+
+            clearReceiptUpload() {
+                this.state.receiptDataUrl = '';
+                this.state.receiptFileName = '';
+                const input = document.getElementById('co-receipt-file');
+                if (input) input.value = '';
+                document.getElementById('receipt-preview-wrap').classList.add('hidden');
+            },
+
+            updateCheckoutSummary() {
+                const box = document.getElementById('checkout-summary-box');
+                if (!box) return;
+
+                const items = this.getCartDetailed();
+                const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
+                const govId = document.getElementById('co-gov')?.value;
+                const gov = this.state.shipping.find(g => g.id === govId) || this.state.shipping[0];
+                const shippingFee = gov ? Number(gov.fee) : 60;
+                const grandTotal = subtotal + shippingFee;
+                const egp = this.t('egp');
+                const isAr = this.state.lang === 'ar';
+
+                box.innerHTML = `
+                    ${items.map(i => `
+                        <div class="summary-row">
+                            <span>${this.escapeHtml(isAr ? i.product.nameAr : i.product.nameEn)} (${this.escapeHtml(i.size)}) × ${i.qty}</span>
+                            <span class="ltr-num">${i.lineTotal.toLocaleString()} ${egp}</span>
+                        </div>
+                    `).join('')}
+                    <div class="summary-row" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--zinc-300);">
+                        <span>${this.t('shippingFeeLbl')} (${this.escapeHtml(isAr ? gov.ar : gov.en)})</span>
+                        <span class="ltr-num">${shippingFee.toLocaleString()} ${egp}</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>${this.t('grandTotalLbl')}</span>
+                        <span class="ltr-num">${grandTotal.toLocaleString()} ${egp}</span>
+                    </div>
+                `;
+            },
+
+            clearCheckoutErrors() {
+                const banner = document.getElementById('checkout-error-banner');
+                if (banner) banner.classList.add('hidden');
+                ['co-name', 'co-phone', 'co-gov', 'co-address', 'co-receipt-file'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.remove('field-invalid');
+                });
+            },
+
+            async submitOrder(event) {
+                event.preventDefault();
+                this.clearCheckoutErrors();
+
+                const isAr = this.state.lang === 'ar';
+                const nameEl = document.getElementById('co-name');
+                const phoneEl = document.getElementById('co-phone');
+                const govEl = document.getElementById('co-gov');
+                const addrEl = document.getElementById('co-address');
+                const notesEl = document.getElementById('co-notes');
+                const receiptInputEl = document.getElementById('co-receipt-file');
+                const submitBtn = document.getElementById('btn-submit-order');
+                const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cod';
+
+                const name = nameEl.value.trim();
+                const phone = phoneEl.value.trim().replace(/\s+/g, '');
+                const address = addrEl.value.trim();
+                const phoneRegex = /^01[0125][0-9]{8}$/;
+
+                let firstInvalid = null;
+                let errorMsg = '';
+
+                if (name.length < 3) {
+                    nameEl.classList.add('field-invalid');
+                    firstInvalid = firstInvalid || nameEl;
+                    errorMsg = isAr ? 'يرجى إدخال الاسم بالكامل.' : 'Please enter your full name.';
+                }
+
+                if (!phoneRegex.test(phone)) {
+                    phoneEl.classList.add('field-invalid');
+                    firstInvalid = firstInvalid || phoneEl;
+                    errorMsg = errorMsg || (isAr ? 'يرجى إدخال رقم موبايل مصري صحيح مكون من 11 رقم (010/011/012/015).' : 'Please enter a valid 11-digit Egyptian mobile number.');
+                }
+
+                if (address.length < 6) {
+                    addrEl.classList.add('field-invalid');
+                    firstInvalid = firstInvalid || addrEl;
+                    errorMsg = errorMsg || (isAr ? 'يرجى إدخال العنوان بالتفصيل.' : 'Please enter your detailed street address.');
+                }
+
+                if ((method === 'vodafone' || method === 'instapay') && !this.state.receiptDataUrl) {
+                    if (receiptInputEl) receiptInputEl.classList.add('field-invalid');
+                    firstInvalid = firstInvalid || receiptInputEl;
+                    errorMsg = errorMsg || (isAr ? 'يرجى رفع صورة إيصال التحويل (Screenshot) لتأكيد الطلب.' : 'Please upload the transfer receipt screenshot to confirm your order.');
+                }
+
+                if (firstInvalid) {
+                    const banner = document.getElementById('checkout-error-banner');
+                    banner.textContent = errorMsg;
+                    banner.classList.remove('hidden');
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalid.focus();
+                    return;
+                }
+
+                const items = this.getCartDetailed();
+                if (!items.length) return;
+
+                const gov = this.state.shipping.find(g => g.id === govEl.value) || this.state.shipping[0];
+                const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
+                const shippingFee = Number(gov.fee);
+                const grandTotal = subtotal + shippingFee;
+                const orderId = 'SAM-' + Math.floor(1000 + Math.random() * 9000);
+
+                const newOrder = {
+                    id: orderId,
+                    createdAt: new Date().toISOString(),
+                    status: 'new',
+                    customer: {
+                        name,
+                        phone,
+                        govId: gov.id,
+                        govAr: gov.ar,
+                        govEn: gov.en,
+                        address,
+                        notes: notesEl.value.trim()
+                    },
+                    paymentMethod: method,
+                    receiptDataUrl: method === 'cod' ? '' : (this.state.receiptDataUrl || ''),
+                    items: items.map(i => ({
+                        productId: i.product.id,
+                        nameAr: i.product.nameAr,
+                        nameEn: i.product.nameEn,
+                        size: i.size,
+                        qty: i.qty,
+                        unitPrice: Number(i.product.price),
+                        lineTotal: i.lineTotal
+                    })),
+                    subtotal,
+                    shippingFee,
+                    grandTotal
+                };
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = isAr ? 'جاري تسجيل الطلب...' : 'Placing Order...';
+                }
+
+                this.state.knownOrderIds.add(orderId);
+                this.state.orders.unshift(newOrder);
+                this.saveStorage(STORAGE_KEYS.ORDERS, this.state.orders);
+
+                let syncedToCloud = false;
+                if (db) {
+                    try {
+                        await setDoc(doc(db, 'orders', orderId), newOrder);
+                        syncedToCloud = true;
+                        this.setCloudStatus(true);
+                    } catch (err) {
+                        console.warn('Firestore setDoc order fallback:', err);
+                        this.setCloudStatus(false);
+                    }
+                }
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = this.t('btnConfirmOrder');
+                }
+
+                this.state.cart = [];
+                this.saveStorage(STORAGE_KEYS.CART, this.state.cart);
+                this.clearReceiptUpload();
+                document.getElementById('checkout-form').reset();
+                this.updateBadges();
+
+                this.closeModal('checkout-modal');
+
+                this.showToast({
+                    title: isAr ? `تم تسجيل الطلب #${orderId}` : `Order Placed #${orderId}`,
+                    pill: `${grandTotal} ${this.t('egp')}`,
+                    sub: `${name} • ${isAr ? gov.ar : gov.en}`,
+                    type: 'order',
+                    duration: 5000
+                });
+
+                this.openOrderConfirmation(newOrder, syncedToCloud);
+            },
+
+            openOrderConfirmation(order, syncedToCloud = true) {
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+                const payLabel = order.paymentMethod === 'cod'
+                    ? (isAr ? 'الدفع عند الاستلام' : 'Cash on Delivery')
+                    : order.paymentMethod === 'vodafone'
+                        ? (isAr ? 'فودافون كاش' : 'Vodafone Cash')
+                        : 'InstaPay';
+
+                const itemsText = order.items.map(i =>
+                    `• ${isAr ? i.nameAr : i.nameEn} (${i.size}) x${i.qty} = ${i.lineTotal} ${egp}`
+                ).join('\n');
+
+                const rawInvoice = isAr
+                    ? `أهلاً SAM، تم تسجيل طلبي برقم *#${order.id}*\nالاسم: ${order.customer.name}\nالموبايل: ${order.customer.phone}\nالمحافظة: ${order.customer.govAr}\nالعنوان: ${order.customer.address}${order.customer.notes ? `\nملاحظات: ${order.customer.notes}` : ''}\nطريقة الدفع: ${payLabel}\nالقطع:\n${itemsText}\nالشحن: ${order.shippingFee} ج.م\nالإجمالي النهائي: *${order.grandTotal} ج.م*`
+                    : `Hi SAM, I just placed order *#${order.id}*\nName: ${order.customer.name}\nPhone: ${order.customer.phone}\nGovernorate: ${order.customer.govEn}\nAddress: ${order.customer.address}${order.customer.notes ? `\nNotes: ${order.customer.notes}` : ''}\nPayment: ${payLabel}\nItems:\n${itemsText}\nShipping: ${order.shippingFee} EGP\nGrand Total: *${order.grandTotal} EGP*`;
+
+                const waTarget = this.formatWaNumber(this.state.settings.whatsapp);
+                const waUrl = `https://wa.me/${waTarget}?text=${encodeURIComponent(rawInvoice)}`;
+
+                const body = document.getElementById('order-success-body');
+                body.innerHTML = `
+                    <div style="text-align:center;margin-bottom:16px;">
+                        <div style="width:58px;height:58px;border-radius:50%;background:var(--success-bg);color:var(--success);border:2px solid var(--success-border);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px;">✓</div>
+                        <div class="order-id-pill ltr-num" style="display:inline-block;font-size:15px;padding:6px 14px;margin-bottom:6px;">#${this.escapeHtml(order.id)}</div>
+                        ${syncedToCloud
+                            ? `<div style="font-size:12px;font-weight:800;color:var(--success);margin-bottom:6px;">${isAr ? '☁️ تم إرسال الطلب للنظام السحابي بنجاح' : '☁️ Synced directly to store cloud system'}</div>`
+                            : ''
+                        }
+                        <p style="font-size:13.5px;color:var(--zinc-700);">
+                            ${isAr ? 'شكراً لثقتك في SAM! اضغط الزر الأخضر بالأسفل لإرسال فاتورة طلبك مباشرة على واتساب.' : 'Thank you for shopping with SAM! Tap the green button below to send your order invoice directly on WhatsApp.'}
+                        </p>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-row"><span>${isAr ? 'العميل:' : 'Customer:'}</span><strong>${this.escapeHtml(order.customer.name)}</strong></div>
+                        <div class="summary-row"><span>${isAr ? 'المحافظة:' : 'Governorate:'}</span><strong>${this.escapeHtml(isAr ? order.customer.govAr : order.customer.govEn)}</strong></div>
+                        <div class="summary-row"><span>${isAr ? 'طريقة الدفع:' : 'Payment:'}</span><strong>${this.escapeHtml(payLabel)}</strong></div>
+                        <div class="summary-total">
+                            <span>${this.t('grandTotalLbl')}</span>
+                            <span class="ltr-num">${order.grandTotal.toLocaleString()} ${egp}</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full btn-lg">
+                            ${isAr ? '💬 إرسال تفاصيل الطلب واتساب' : '💬 Send Order Details on WhatsApp'}
+                        </a>
+                        <button type="button" class="btn btn-outline btn-full" onclick="app.closeModal('order-success-modal')">
+                            ${isAr ? 'العودة للمتجر' : 'Continue Shopping'}
+                        </button>
+                    </div>
+                `;
+
+                this.openModal('order-success-modal');
+            },
+
+            /* 10. OWNER ADMIN PANEL AUTH & NAVIGATION (HASHED VERIFICATION) */
+            openAdminAuth() {
+                if (this.state.adminAuthed) {
+                    this.enterAdminView();
+                    return;
+                }
+                const pinInput = document.getElementById('admin-pin-input');
+                if (pinInput) pinInput.value = '';
+                this.openModal('admin-auth-modal');
+                setTimeout(() => { if (pinInput) pinInput.focus(); }, 80);
+            },
+
+            verifyAdminPin(event) {
+                event.preventDefault();
+                const pinInput = document.getElementById('admin-pin-input');
+                const entered = (pinInput ? pinInput.value : '').trim();
+                const expectedHash = this.state.settings.adminPinHash || DEFAULT_PIN_HASH;
+
+                if (entered && hashPin(entered) === expectedHash) {
+                    if (pinInput) pinInput.value = '';
+                    this.state.adminAuthed = true;
+                    this.closeModal('admin-auth-modal');
+                    this.enterAdminView();
+                } else {
+                    if (pinInput) {
+                        pinInput.value = '';
+                        pinInput.focus();
+                    }
+                    this.showToast({
+                        title: this.state.lang === 'ar' ? 'الرقم السري غير صحيح' : 'Incorrect Owner PIN',
+                        type: 'error'
+                    });
+                }
+            },
+
+            enterAdminView() {
+                document.getElementById('storefront-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+                this.setCloudStatus(this.state.cloudConnected);
+                this.renderAdminDashboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            showStorefront() {
+                document.getElementById('admin-view').classList.add('hidden');
+                document.getElementById('storefront-view').classList.remove('hidden');
+                this.renderProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            logoutAdmin() {
+                this.state.adminAuthed = false;
+                this.showStorefront();
+                this.showToast({
+                    title: this.state.lang === 'ar' ? 'تم تسجيل الخروج' : 'Logged out of Owner Panel',
+                    type: 'success'
+                });
+            },
+
+            switchAdminTab(tabName) {
+                this.state.activeAdminTab = tabName;
+                document.querySelectorAll('.admin-tabs .tab-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+                });
+
+                ['orders', 'products', 'shipping', 'settings'].forEach(t => {
+                    const pane = document.getElementById(`admin-tab-${t}`);
+                    if (pane) pane.classList.toggle('hidden', t !== tabName);
+                });
+
+                this.renderAdminDashboard();
+            },
+
+            renderAdminDashboard() {
+                this.updateBadges();
+                const tab = this.state.activeAdminTab;
+                if (tab === 'orders') this.renderAdminOrders();
+                else if (tab === 'products') this.renderAdminProducts();
+                else if (tab === 'shipping') this.renderAdminShipping();
+                else if (tab === 'settings') this.renderAdminSettings();
+            },
+
+            /* 11. ADMIN TAB 1: LIVE ORDERS */
+            renderAdminOrders() {
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+                const orders = this.state.orders;
+
+                const totalCount = orders.length;
+                const newCount = orders.filter(o => o.status === 'new').length;
+                const completedCount = orders.filter(o => o.status === 'confirmed' || o.status === 'delivered').length;
+                const totalRevenue = orders
+                    .filter(o => o.status !== 'cancelled')
+                    .reduce((sum, o) => sum + Number(o.grandTotal || 0), 0);
+
+                document.getElementById('admin-stats-grid').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-label">${isAr ? 'إجمالي الطلبات' : 'Total Orders'}</div>
+                        <div class="stat-value ltr-num">${totalCount}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">${isAr ? 'طلبات جديدة' : 'New Orders'}</div>
+                        <div class="stat-value ltr-num" style="color:var(--crimson);">${newCount}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">${isAr ? 'إجمالي المبيعات' : 'Total Revenue'}</div>
+                        <div class="stat-value ltr-num" style="color:var(--success);">${totalRevenue.toLocaleString()} <span style="font-size:13px;">${egp}</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">${isAr ? 'مؤكد / تم التسليم' : 'Confirmed / Delivered'}</div>
+                        <div class="stat-value ltr-num">${completedCount}</div>
+                    </div>
+                `;
+
+                const statuses = [
+                    { id: 'all', ar: 'الكل', en: 'All' },
+                    { id: 'new', ar: 'جديد', en: 'New' },
+                    { id: 'confirmed', ar: 'تم التأكيد', en: 'Confirmed' },
+                    { id: 'shipped', ar: 'تم الشحن', en: 'Shipped' },
+                    { id: 'delivered', ar: 'تم التسليم', en: 'Delivered' },
+                    { id: 'cancelled', ar: 'ملغي', en: 'Cancelled' }
+                ];
+
+                document.getElementById('admin-order-filters').innerHTML = statuses.map(st => `
+                    <button type="button" class="filter-pill ${this.state.orderFilter === st.id ? 'active' : ''}" onclick="app.setOrderFilter('${st.id}')">
+                        ${isAr ? st.ar : st.en}
+                    </button>
+                `).join('');
+
+                const filtered = this.state.orderFilter === 'all'
+                    ? orders
+                    : orders.filter(o => o.status === this.state.orderFilter);
+
+                const listEl = document.getElementById('admin-orders-list');
+                if (!filtered.length) {
+                    listEl.innerHTML = `<div class="admin-panel-card" style="text-align:center;padding:34px;color:var(--zinc-500);font-weight:800;">
+                        ${isAr ? 'لا توجد طلبات في هذا القسم حالياً' : 'No orders found in this filter'}
+                    </div>`;
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map(o => {
+                    const statusMap = {
+                        new: isAr ? 'جديد' : 'New',
+                        confirmed: isAr ? 'تم التأكيد' : 'Confirmed',
+                        shipped: isAr ? 'تم الشحن' : 'Shipped',
+                        delivered: isAr ? 'تم التسليم' : 'Delivered',
+                        cancelled: isAr ? 'ملغي' : 'Cancelled'
+                    };
+                    const payText = o.paymentMethod === 'cod'
+                        ? (isAr ? 'دفع عند الاستلام' : 'Cash on Delivery')
+                        : o.paymentMethod === 'vodafone'
+                            ? (isAr ? 'فودافون كاش' : 'Vodafone Cash')
+                            : 'InstaPay';
+                    const dateStr = new Date(o.createdAt).toLocaleString(isAr ? 'ar-EG' : 'en-GB', {
+                        dateStyle: 'short',
+                        timeStyle: 'short'
+                    });
+
+                    const receiptSrc = o.receiptDataUrl || o.receiptImage || '';
+                    const cleanPhone = this.formatWaNumber(o.customer.phone);
+                    const waCustomerLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+                        isAr ? `أهلاً ${o.customer.name}، بخصوص طلبك من SAM برقم #${o.id}` : `Hi ${o.customer.name}, regarding your SAM order #${o.id}`
+                    )}`;
+
+                    return `
+                        <div class="order-card ${o.status === 'new' ? 'is-new' : ''}">
+                            <div class="order-card-head">
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="order-id-pill ltr-num">#${this.escapeHtml(o.id)}</span>
+                                    <span class="status-badge status-${o.status}">${statusMap[o.status] || o.status}</span>
+                                    <span style="font-size:12px;color:var(--zinc-500);" class="ltr-num">${this.escapeHtml(dateStr)}</span>
+                                </div>
+
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <select class="form-select" style="min-height:38px;padding:4px 10px;font-size:13px;width:auto;" onchange="app.changeOrderStatus('${o.id}', this.value)">
+                                        ${Object.keys(statusMap).map(k => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${statusMap[k]}</option>`).join('')}
+                                    </select>
+                                    <a href="${waCustomerLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:38px;padding:4px 12px;">WhatsApp</a>
+                                    <button type="button" class="btn btn-danger-soft btn-sm" style="min-height:38px;padding:4px 10px;" onclick="app.deleteOrder('${o.id}')">🗑</button>
+                                </div>
+                            </div>
+
+                            <div class="order-details-grid">
+                                <div class="order-box">
+                                    <div style="font-weight:900;margin-bottom:4px;">${isAr ? 'بيانات العميل' : 'Customer'}</div>
+                                    <div><strong>${this.escapeHtml(o.customer.name)}</strong></div>
+                                    <div class="ltr-num">${this.escapeHtml(o.customer.phone)}</div>
+                                    <div>${this.escapeHtml(isAr ? o.customer.govAr : o.customer.govEn)} — ${this.escapeHtml(o.customer.address)}</div>
+                                    ${o.customer.notes ? `<div style="color:var(--warning);margin-top:4px;">📝 ${this.escapeHtml(o.customer.notes)}</div>` : ''}
+                                </div>
+
+                                <div class="order-box">
+                                    <div style="font-weight:900;margin-bottom:4px;">${isAr ? 'القطع المطلوبة' : 'Items'}</div>
+                                    ${(o.items || []).map(it => `
+                                        <div>• ${this.escapeHtml(isAr ? it.nameAr : it.nameEn)} (<strong>${this.escapeHtml(it.size)}</strong>) × ${it.qty}</div>
+                                    `).join('')}
+                                    <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--zinc-300);font-weight:900;" class="ltr-num">
+                                        ${o.subtotal} + ${o.shippingFee} = ${o.grandTotal} ${egp}
+                                    </div>
+                                </div>
+
+                                <div class="order-box">
+                                    <div style="font-weight:900;margin-bottom:4px;">${isAr ? 'الدفع والإيصال' : 'Payment & Receipt'}</div>
+                                    <div><strong>${this.escapeHtml(payText)}</strong></div>
+                                    ${receiptSrc
+                                        ? `<img src="${receiptSrc}" alt="Receipt" class="receipt-thumb" onclick="app.openLightbox('${receiptSrc}')">`
+                                        : `<div style="font-size:12px;color:var(--zinc-500);margin-top:4px;">${isAr ? 'لا يوجد إيصال مرفق' : 'No receipt image'}</div>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+
+            setOrderFilter(filter) {
+                this.state.orderFilter = filter;
+                this.renderAdminOrders();
+            },
+
+            async changeOrderStatus(orderId, newStatus) {
+                const order = this.state.orders.find(o => o.id === orderId);
+                if (!order) return;
+                order.status = newStatus;
+                this.saveStorage(STORAGE_KEYS.ORDERS, this.state.orders);
+                this.updateBadges();
+                this.renderAdminOrders();
+
+                if (db) {
+                    try {
+                        await updateDoc(doc(db, 'orders', orderId), { status: newStatus });
+                    } catch (e) {
+                        console.warn('Firestore updateDoc status error:', e);
+                    }
+                }
+
+                this.showToast({
+                    title: this.state.lang === 'ar' ? `تم تحديث حالة #${orderId}` : `Updated #${orderId} status`,
+                    type: 'success',
+                    duration: 2200
+                });
+            },
+
+            deleteOrder(orderId) {
+                const msg = this.state.lang === 'ar'
+                    ? `هل أنت متأكد من حذف الطلب #${orderId} نهائياً؟`
+                    : `Are you sure you want to permanently delete order #${orderId}?`;
+                this.showConfirm(msg, async () => {
+                    this.state.orders = this.state.orders.filter(o => o.id !== orderId);
+                    this.state.knownOrderIds.delete(orderId);
+                    this.saveStorage(STORAGE_KEYS.ORDERS, this.state.orders);
+                    this.updateBadges();
+                    this.renderAdminOrders();
+
+                    if (db) {
+                        try {
+                            await deleteDoc(doc(db, 'orders', orderId));
+                        } catch (e) {
+                            console.warn('Firestore deleteDoc order error:', e);
+                        }
+                    }
+                });
+            },
+
+            /* 12. ADMIN TAB 2: PRODUCTS MANAGEMENT (SYNCED WITH "products" COLLECTION) */
+            renderAdminProducts() {
+                const listEl = document.getElementById('admin-products-list');
+                if (!listEl) return;
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+
+                listEl.innerHTML = this.state.products.map(p => {
+                    const name = isAr ? p.nameAr : p.nameEn;
+                    return `
+                        <div class="admin-product-row">
+                            <img src="${this.escapeHtml(p.image || '')}" alt="${this.escapeHtml(name)}" style="width:60px;height:75px;object-fit:cover;object-position:top center;border-radius:10px;background:var(--black);flex-shrink:0;border:1px solid var(--zinc-300);cursor:zoom-in;" onclick="app.openLightbox(this.src)">
+                            <div style="flex:1;min-width:140px;">
+                                <div style="font-weight:900;font-size:15px;">${this.escapeHtml(name)}</div>
+                                <div style="font-size:12.5px;color:var(--zinc-500);margin-top:2px;" class="ltr-num">${p.price} ${egp} ${p.oldPrice ? `(was ${p.oldPrice})` : ''} • ${(p.sizes || []).join(', ')}</div>
+                            </div>
+                            <div style="display:flex;gap:6px;flex-shrink:0;">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="app.editProduct('${p.id}')">${isAr ? 'تعديل' : 'Edit'}</button>
+                                <button type="button" class="btn btn-danger-soft btn-sm" onclick="app.deleteProduct('${p.id}')">🗑</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+
+            showFormImagePreview(src) {
+                const wrap = document.getElementById('prod-form-preview-wrap');
+                const img = document.getElementById('prod-form-preview-img');
+                if (wrap && img) {
+                    img.src = src;
+                    wrap.classList.remove('hidden');
+                }
+            },
+
+            clearFormProductImage() {
+                this.state.productImgDataUrl = '';
+                const fileInp = document.getElementById('prod-img-file');
+                const urlInp = document.getElementById('prod-img-url');
+                if (fileInp) fileInp.value = '';
+                if (urlInp) urlInp.value = '';
+                const wrap = document.getElementById('prod-form-preview-wrap');
+                if (wrap) wrap.classList.add('hidden');
+            },
+
+            async handleProductImageFile(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+                const isAr = this.state.lang === 'ar';
+                try {
+                    const compressedDataUrl = await this.compressImageToDataUrl(file, 720, 0.70);
+                    this.state.productImgDataUrl = compressedDataUrl;
+                    document.getElementById('prod-img-url').value = '';
+                    this.showFormImagePreview(compressedDataUrl);
+                    this.showToast({
+                        title: isAr ? 'تم ضغط وتجهيز الصورة' : 'Photo compressed & ready',
+                        type: 'success',
+                        duration: 2400
+                    });
+                } catch (err) {
+                    this.showToast({
+                        title: isAr ? 'تعذر قراءة الصورة' : 'Could not read image',
+                        type: 'error'
+                    });
+                }
+            },
+
+            handleProductUrlInput(val) {
+                const trimmed = (val || '').trim();
+                if (trimmed) {
+                    this.state.productImgDataUrl = trimmed;
+                    this.showFormImagePreview(trimmed);
+                }
+            },
+
+            editProduct(productId) {
+                const p = this.state.products.find(item => item.id === productId);
+                if (!p) return;
+
+                document.getElementById('prod-edit-id').value = p.id;
+                document.getElementById('prod-name-ar').value = p.nameAr || '';
+                document.getElementById('prod-name-en').value = p.nameEn || '';
+                document.getElementById('prod-desc-ar').value = p.descAr || '';
+                document.getElementById('prod-desc-en').value = p.descEn || '';
+                document.getElementById('prod-price').value = p.price || '';
+                document.getElementById('prod-old-price').value = p.oldPrice || '';
+                this.state.productImgDataUrl = p.image || '';
+                document.getElementById('prod-img-url').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
+
+                if (p.image) {
+                    this.showFormImagePreview(p.image);
+                }
+
+                document.querySelectorAll('#prod-sizes-checks input[type="checkbox"]').forEach(cb => {
+                    cb.checked = (p.sizes || []).includes(cb.value);
+                });
+
+                document.getElementById('product-form-heading').textContent = this.t('editProductTitle');
+                document.getElementById('prod-cancel-edit').classList.remove('hidden');
+                document.getElementById('admin-product-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            },
+
+            resetProductForm() {
+                document.getElementById('admin-product-form').reset();
+                document.getElementById('prod-edit-id').value = '';
+                this.clearFormProductImage();
+                document.getElementById('product-form-heading').textContent = this.t('addProductTitle');
+                document.getElementById('prod-cancel-edit').classList.add('hidden');
+            },
+
+            async saveProductForm(event) {
+                event.preventDefault();
+                const isAr = this.state.lang === 'ar';
+                const editId = document.getElementById('prod-edit-id').value;
+                const nameAr = document.getElementById('prod-name-ar').value.trim();
+                const nameEn = document.getElementById('prod-name-en').value.trim();
+                const descAr = document.getElementById('prod-desc-ar').value.trim();
+                const descEn = document.getElementById('prod-desc-en').value.trim();
+                const price = Number(document.getElementById('prod-price').value) || 0;
+                const oldPrice = Number(document.getElementById('prod-old-price').value) || 0;
+                const rawUrl = document.getElementById('prod-img-url').value.trim();
+
+                const sizes = Array.from(document.querySelectorAll('#prod-sizes-checks input[type="checkbox"]:checked'))
+                    .map(cb => cb.value);
+
+                if (!sizes.length) {
+                    this.showToast({
+                        title: isAr ? 'اختر مقاس واحد على الأقل' : 'Select at least one size',
+                        type: 'error'
+                    });
+                    return;
+                }
+
+                const finalImg = rawUrl || this.state.productImgDataUrl || DEFAULT_PRODUCTS[0].image;
+                const autoNoteAr = sizes.length === 1 ? `مقاس ${sizes[0]} فقط` : `متاح ${sizes.join(' و ')} فقط`;
+                const autoNoteEn = sizes.length === 1 ? `Only ${sizes[0]} Available` : `${sizes.join(' & ')} Only`;
+
+                let savedProductObj = null;
+
+                if (editId) {
+                    const idx = this.state.products.findIndex(p => p.id === editId);
+                    if (idx !== -1) {
+                        savedProductObj = {
+                            ...this.state.products[idx],
+                            nameAr,
+                            nameEn,
+                            descAr,
+                            descEn,
+                            price,
+                            oldPrice,
+                            sizes,
+                            sizeNoteAr: autoNoteAr,
+                            sizeNoteEn: autoNoteEn,
+                            image: finalImg
+                        };
+                        this.state.products[idx] = savedProductObj;
+                    }
+                } else {
+                    savedProductObj = {
+                        id: 'sam-prod-' + Date.now(),
+                        nameAr,
+                        nameEn,
+                        descAr,
+                        descEn,
+                        price,
+                        oldPrice,
+                        sizes,
+                        sizeNoteAr: autoNoteAr,
+                        sizeNoteEn: autoNoteEn,
+                        image: finalImg,
+                        sortOrder: this.state.products.length + 1
+                    };
+                    this.state.products.push(savedProductObj);
+                }
+
+                this.saveStorage(STORAGE_KEYS.PRODUCTS, this.state.products);
+                this.resetProductForm();
+                this.renderAdminProducts();
+                this.renderProducts();
+
+                if (db && savedProductObj) {
+                    try {
+                        await setDoc(doc(db, 'products', savedProductObj.id), savedProductObj);
+                        this.setCloudStatus(true);
+                    } catch (e) {
+                        console.warn('Firestore setDoc product error:', e);
+                        this.setCloudStatus(false);
+                    }
+                }
+
+                this.showToast({
+                    title: isAr ? 'تم حفظ المنتج وتحديث المتجر لايف' : 'Product saved & published live!',
+                    type: 'success'
+                });
+            },
+
+            deleteProduct(productId) {
+                const msg = this.state.lang === 'ar'
+                    ? 'هل تريد حذف هذا المنتج من المتجر؟'
+                    : 'Delete this product from the store?';
+                this.showConfirm(msg, async () => {
+                    this.state.products = this.state.products.filter(p => p.id !== productId);
+                    this.saveStorage(STORAGE_KEYS.PRODUCTS, this.state.products);
+                    this.renderAdminProducts();
+                    this.renderProducts();
+
+                    if (db) {
+                        try {
+                            await deleteDoc(doc(db, 'products', productId));
+                        } catch (e) {
+                            console.warn('Firestore deleteDoc product error:', e);
+                        }
+                    }
+                });
+            },
+
+            /* 13. ADMIN TAB 3: SHIPPING RATES */
+            renderAdminShipping() {
+                const grid = document.getElementById('admin-shipping-grid');
+                if (!grid) return;
+                const isAr = this.state.lang === 'ar';
+                const egp = this.t('egp');
+
+                grid.innerHTML = this.state.shipping.map(g => `
+                    <div class="shipping-row">
+                        <span style="font-weight:800;font-size:13.5px;">${this.escapeHtml(isAr ? g.ar : g.en)}</span>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <input type="number" class="shipping-input ltr-num" data-gov-id="${g.id}" value="${g.fee}" min="0">
+                            <span style="font-size:12px;font-weight:800;color:var(--zinc-500);">${egp}</span>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            async saveShippingRates() {
+                document.querySelectorAll('#admin-shipping-grid .shipping-input').forEach(inp => {
+                    const govId = inp.getAttribute('data-gov-id');
+                    const gov = this.state.shipping.find(g => g.id === govId);
+                    if (gov) {
+                        gov.fee = Math.max(0, Number(inp.value) || 0);
+                    }
+                });
+                this.populateGovernoratesSelect();
+                await this.saveStoreConfigToCloud();
+                this.showToast({
+                    title: this.state.lang === 'ar' ? 'تم حفظ أسعار الشحن وتحديثها لايف' : 'Shipping rates synced live!',
+                    type: 'success'
+                });
+            },
+
+            /* 14. ADMIN TAB 4: SETTINGS (NEVER DISPLAYS CURRENT PIN) */
+            renderAdminSettings() {
+                document.getElementById('set-vodafone').value = this.state.settings.vodafoneCash || '';
+                document.getElementById('set-instapay').value = this.state.settings.instapay || '';
+                document.getElementById('set-whatsapp').value = this.state.settings.whatsapp || '';
+                const pinField = document.getElementById('set-pin');
+                if (pinField) {
+                    pinField.value = '';
+                    pinField.placeholder = this.t('pinNewPlaceholder');
+                }
+            },
+
+            async saveSettingsForm(event) {
+                event.preventDefault();
+                const pinField = document.getElementById('set-pin');
+                const newRawPin = (pinField ? pinField.value : '').trim();
+
+                const nextPinHash = newRawPin
+                    ? hashPin(newRawPin)
+                    : (this.state.settings.adminPinHash || DEFAULT_PIN_HASH);
+
+                this.state.settings = {
+                    vodafoneCash: document.getElementById('set-vodafone').value.trim(),
+                    instapay: document.getElementById('set-instapay').value.trim(),
+                    whatsapp: document.getElementById('set-whatsapp').value.trim(),
+                    adminPinHash: nextPinHash
+                };
+
+                if (pinField) pinField.value = '';
+                this.syncFooterWhatsapp();
+                await this.saveStoreConfigToCloud();
+
+                this.showToast({
+                    title: this.state.lang === 'ar' ? 'تم حفظ الإعدادات وتحديثها لايف' : 'Settings saved & synced live!',
+                    type: 'success'
+                });
+            },
+
+            confirmResetStore() {
+                const msg = this.state.lang === 'ar'
+                    ? 'سيتم استعادة المنتجات وأسعار الشحن وإعدادات الدفع الافتراضية على السحابة. هل تريد المتابعة؟'
+                    : 'This will restore default products, shipping rates, and payment settings on the cloud. Continue?';
+                this.showConfirm(msg, async () => {
+                    this.state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    this.state.shipping = JSON.parse(JSON.stringify(DEFAULT_GOVERNORATES));
+                    this.state.settings = { ...DEFAULT_SETTINGS };
+                    this.saveStorage(STORAGE_KEYS.PRODUCTS, this.state.products);
+                    this.syncFooterWhatsapp();
+                    this.renderAdminDashboard();
+                    this.renderProducts();
+
+                    if (db) {
+                        try {
+                            const existingSnap = await getDocs(collection(db, 'products'));
+                            for (const d of existingSnap.docs) {
+                                await deleteDoc(doc(db, 'products', d.id));
+                            }
+                            for (let i = 0; i < this.state.products.length; i++) {
+                                const p = { ...this.state.products[i], sortOrder: i + 1 };
+                                await setDoc(doc(db, 'products', p.id), p);
+                            }
+                        } catch (e) {
+                            console.warn('Firestore reset products error:', e);
+                        }
+                    }
+
+                    await this.saveStoreConfigToCloud();
+                    this.showToast({
+                        title: this.state.lang === 'ar' ? 'تمت استعادة البيانات الافتراضية' : 'Store reset to defaults',
+                        type: 'success'
+                    });
+                });
+            }
+        };
+
+        window.app = app;
+
+        /* Render immediately on load */
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => app.init());
+        } else {
+            app.init();
+        }
+    </script>
+</body>
+</html>
